@@ -117,7 +117,7 @@ section{position:relative}.pad{padding:16vh 4vw}
 .aw .n{position:absolute;top:14px;left:16px;font:.7rem monospace;color:#fff;letter-spacing:.2em;z-index:2;mix-blend-mode:difference}
 .aw p{margin-top:16px;font-size:.88rem;line-height:1.55;color:#bdbab3;font-style:italic}
 .prog{margin:0 4vw;height:2px;background:var(--ln)}.prog i{display:block;height:100%;background:var(--ac);transform:scaleX(0);transform-origin:left}
-@media(max-width:900px){.prog{display:none}#about{grid-template-columns:1fr}.pts{grid-template-columns:1fr}.side{position:static}.trk{overflow-x:auto;width:100%;scroll-snap-type:x mandatory}.aw{width:76vw;scroll-snap-align:center}.aw:nth-child(even){margin-top:0}.scroll{display:none}.hrow{flex-direction:column;align-items:flex-start}}
+@media(max-width:900px){#about{grid-template-columns:1fr}.pts{grid-template-columns:1fr}.side{position:static}.pin{padding:4vh 0 8vh}.trk{display:flex;width:max-content;gap:4vw;padding:0 4vw}.aw{width:min(78vw,330px);flex:none}.aw:nth-child(even){margin-top:0}.prog{margin:18px 4vw 0;height:3px;display:block}.scroll{display:none}.hrow{flex-direction:column;align-items:flex-start}}
 /* contact */
 #contact{padding:18vh 4vw 4vh;text-align:center;background:radial-gradient(ellipse at 50% 100%,#2a2216,var(--bg) 65%)}
 #contact h2{font-size:clamp(2.6rem,11vw,11rem);font-weight:800;letter-spacing:-.05em;line-height:.88;text-transform:uppercase}
@@ -334,12 +334,18 @@ if(!RM){
  $$('.rl').forEach(r=>gsap.from(r,{opacity:0,x:-40,duration:.9,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 88%'}}));
  gsap.from('#contact h2',{yPercent:30,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#contact',start:'top 70%'}});
  gsap.from('.ct a,.soc a',{opacity:0,y:30,stagger:.08,duration:.8,scrollTrigger:{trigger:'.ct',start:'top 90%'}});
- // horizontal scroll
- matchMedia('(min-width:901px)').addEventListener?.('change',()=>location.reload());
- if(innerWidth>900){
-  const t=$('#trk'),d=()=>t.scrollWidth-innerWidth;
-  gsap.to(t,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:'.pin',start:'top 10%',end:()=>'+='+d(),pin:true,scrub:.6,invalidateOnRefresh:true,
-   onUpdate:s=>gsap.set('.prog i',{scaleX:s.progress})}});
+ // Parallax on scroll for portrait & flag
+ gsap.to("#pt",{yPercent:10,ease:"none",scrollTrigger:{trigger:"#hero",scrub:true,start:"top top",end:"bottom top"}});
+ gsap.fromTo(".side .mask img",{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:"#about",scrub:true,start:"top bottom",end:"bottom top"}});
+ // horizontal photo gallery scroll (enabled on both desktop and mobile)
+ const t=$("#trk");
+ if(t){
+  const d=()=>t.scrollWidth-innerWidth;
+  gsap.to(t,{x:()=>-d(),ease:"none",scrollTrigger:{trigger:".pin",start:"top 10%",end:()=>"+="+d(),pin:true,scrub:.6,invalidateOnRefresh:true,
+   onUpdate:s=>gsap.set(".prog i",{scaleX:s.progress})}});
+  let tsX=0,tsY=0;
+  t.addEventListener("touchstart",e=>{if(e.touches&&e.touches[0]){tsX=e.touches[0].clientX;tsY=e.touches[0].clientY;}},{passive:true});
+  t.addEventListener("touchmove",e=>{if(!e.touches||!e.touches[0])return;const dx=tsX-e.touches[0].clientX,dy=tsY-e.touches[0].clientY;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>6){window.scrollBy(0,dx*.9);tsX=e.touches[0].clientX;}},{passive:true});
  }
 }
 // 3D tilt portrait
