@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge Bank &amp; Calculators | CA Rohit Prasad | Statutory Directory</title>
+<meta name="description" content="Access the comprehensive Knowledge Bank of CA Rohit Prasad — Interactive GST, TDS &amp; EMI Calculators, 45+ Statutory Acts, 38+ Rules, 26+ Forms, and Regulatory Bulletins across India.">
+<meta property="og:title" content="Knowledge Bank | CA Rohit Prasad">
+<meta property="og:image" content="https://carohitprasad.com/Image/CA-Rohit-Prasad.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+:root{--bg:#0b0b0c;--bg2:#141416;--fg:#f4f1ea;--mut:#8d8a84;--ac:#e8b04a;--ln:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Inter,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.skip{position:absolute;left:-999px;top:0;background:var(--ac);color:#000;padding:10px;z-index:200}.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+/* cursor */
+#cd,#cr{position:fixed;top:0;left:0;pointer-events:none;z-index:120;border-radius:50%;transform:translate(-50%,-50%)}
+#cd{width:6px;height:6px;background:var(--ac)}#cr{width:38px;height:38px;border:1px solid rgba(255,255,255,.5);transition:width .25s,height .25s,background .25s}
+#cr.h{width:84px;height:84px;background:rgba(232,176,74,.15);border-color:var(--ac)}
+@media(hover:none){#cd,#cr{display:none}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;mix-blend-mode:difference}
+nav .lg img{height:34px;filter:invert(1) grayscale(1)}
+nav ul{display:flex;gap:2.2vw;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{position:relative}nav ul a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s}nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1);transform-origin:left}
+nav ul a.active{color:var(--ac)}
+@media(max-width:760px){nav ul{flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:.64rem}nav .lg{display:none}nav{justify-content:center;padding:16px 4vw}}
+/* hero */
+.pghero{position:relative;padding:20vh 4vw 8vh;overflow:hidden;border-bottom:1px solid var(--ln)}
+.pghero .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(232,176,74,.12),transparent 65%)}
+.kick{font:.75rem monospace;letter-spacing:.3em;color:var(--ac);text-transform:uppercase;margin-bottom:2vh}
+.big{font-size:clamp(3rem,11vw,10.5rem);font-weight:800;line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
+.big .ln{display:block;overflow:hidden}
+.big .ac{color:var(--ac)}
+.big em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.sub{margin-top:3vh;color:var(--mut);max-width:56ch;line-height:1.6;font-size:1.05rem}
+/* sections */
+section{position:relative}.pad{padding:10vh 4vw}
+.tag{font:.72rem monospace;letter-spacing:.3em;color:var(--ac);text-transform:uppercase;margin-bottom:4vh;display:flex;gap:14px;align-items:center}.tag::after{content:"";width:60px;height:1px;background:var(--ac)}
+/* calculator suite */
+.calc-suite{background:var(--bg2);border:1px solid var(--ln);border-radius:24px;padding:5vh 4vw;margin-bottom:12vh}
+.calc-nav{display:flex;gap:12px;border-bottom:1px solid var(--ln);padding-bottom:20px;margin-bottom:4vh;flex-wrap:wrap}
+.calc-tab{background:none;border:1px solid var(--ln);color:var(--mut);padding:10px 22px;border-radius:99px;font:.75rem monospace;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.calc-tab:hover,.calc-tab.active{background:var(--ac);color:#000;border-color:var(--ac)}
+.calc-panel{display:none}
+.calc-panel.active{display:block}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}
+.calc-grid > *{min-width:0;max-width:100%}
+.calc-form{display:flex;flex-direction:column;gap:20px;min-width:0;max-width:100%}
+.calc-group{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
+.calc-group label{font:.75rem monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+.calc-input,.calc-select{width:100%;max-width:100%;background:var(--bg);border:1px solid var(--ln);color:var(--fg);padding:14px 18px;border-radius:12px;font-size:1.05rem;outline:none;transition:border-color .3s}
+.calc-select{text-overflow:ellipsis}
+.calc-input:focus,.calc-select:focus{border-color:var(--ac)}
+.calc-toggles{display:flex;gap:10px}
+.calc-tbtn{flex:1;background:var(--bg);border:1px solid var(--ln);color:var(--mut);padding:10px 14px;border-radius:10px;font:.74rem monospace;cursor:pointer;transition:all .3s}
+.calc-tbtn.active{background:rgba(232,176,74,.15);border-color:var(--ac);color:var(--ac)}
+.calc-result{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.calc-result h4{font:.72rem monospace;letter-spacing:.25em;text-transform:uppercase;color:var(--ac)}
+.res-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);font-size:.95rem;color:#c9c6bf}
+.res-row.total{border-bottom:0;padding-top:18px;color:var(--fg);font-size:1.35rem;font-weight:700}
+.res-row.total span:last-child{color:var(--ac)}
+/* directory search & filters */
+.dir-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-bottom:5vh}
+.dir-tabs{display:flex;flex-wrap:wrap;gap:10px}
+.d-btn{background:var(--bg2);border:1px solid var(--ln);color:var(--mut);padding:10px 18px;border-radius:99px;font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.d-btn:hover,.d-btn.active{background:var(--ac);color:#000;border-color:var(--ac)}
+.d-btn small{opacity:.7;margin-left:6px}
+.search-box{position:relative;width:min(340px,100%)}
+.search-box input{width:100%;background:var(--bg2);border:1px solid var(--ln);color:var(--fg);padding:12px 20px;border-radius:99px;font-size:.88rem;outline:none;transition:border-color .3s}
+.search-box input:focus{border-color:var(--ac)}
+.search-box input::placeholder{color:var(--mut)}
+/* directory list */
+.dir-container{display:flex;flex-direction:column;gap:6vh}
+.subcat-block{background:var(--bg2);border:1px solid var(--ln);border-radius:20px;padding:32px;transition:border-color .3s}
+.subcat-block:hover{border-color:rgba(232,176,74,.4)}
+.subcat-title{font:.78rem monospace;letter-spacing:.25em;text-transform:uppercase;color:var(--ac);margin-bottom:24px;display:flex;justify-content:space-between;align-items:center}
+.subcat-title small{color:var(--mut)}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px 24px}
+.link-card{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(11,11,12,.6);border:1px solid var(--ln);border-radius:10px;font-size:.92rem;color:#d5d2cb;transition:all .3s}
+.link-card:hover{background:rgba(232,176,74,.1);border-color:var(--ac);color:var(--fg);padding-left:22px}
+.link-card i{color:var(--ac);font-style:normal;font-size:.8rem}
+/* meta indicator */
+.meta-status{font:.75rem monospace;color:var(--mut);margin-bottom:3vh;display:flex;justify-content:space-between}
+/* footer */
+footer{padding:8vh 4vw 4vh;border-top:1px solid var(--ln);background:var(--bg)}
+.ft{display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;flex-wrap:wrap;text-align:left}
+.ft img.l{height:54px;width:auto;margin-bottom:16px}.ft h4{font-size:1.6rem}.ft h5{color:var(--ac);font-weight:500;margin:6px 0}.ft small{color:var(--mut);display:block;line-height:1.6}
+.ft .qr{width:104px;border-radius:8px;background:#fff;padding:4px}
+.cp{margin-top:5vh;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.75rem;color:var(--mut)}.cp a{text-decoration:underline}
+#top{position:fixed;right:4vw;bottom:4vh;z-index:99;width:56px;height:56px;border-radius:50%;border:1px solid var(--ln);background:rgba(11,11,12,.7);backdrop-filter:blur(8px);color:var(--fg);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,background .3s}
+#top.on{opacity:1;pointer-events:auto}#top:hover{background:var(--ac);color:#000}
+@media(max-width:850px){
+  .calc-grid{grid-template-columns:1fr}
+  .dir-head{flex-direction:column;align-items:stretch}
+  .search-box{width:100%}
+  .calc-suite{padding:4vh 18px;border-radius:18px}
+  .calc-toggles{flex-direction:column}
+  .subcat-block{padding:22px 16px;border-radius:16px}
+  .links-grid{grid-template-columns:1fr}
+  .pad{padding:8vh 4vw}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc-hub">Skip to content</a>
+<div id="cd"></div><div id="cr"></div>
+
+<nav aria-label="Main">
+<a class="lg mag" href="index.html" aria-label="Home"><img src="https://carohitprasad.com/Image/web-logo.jpg" alt="CA Rohit Prasad logo"></a>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="services.html">GST Services</a></li>
+<li><a href="awards.html">Awards &amp; Accolades</a></li>
+<li><a href="knowledge-bank.html" class="active">Knowledge Bank</a></li>
+<li><a href="connect.html">Connect</a></li>
+</ul>
+</nav>
+
+<header class="pghero">
+<div class="bg"></div>
+<p class="kick">Statutory Research &amp; Compliance Hub</p>
+<h1 class="big"><span class="ln"><span class="ac">KNOWLEDGE</span></span><span class="ln"><span><em>BANK</em></span></span></h1>
+<p class="sub">A unified statutory directory mapping 215+ official tax acts, procedural rules, compliance filing forms, departmental circulars, and live financial calculators across India.</p>
+</header>
+
+<main class="pad">
+
+<!-- Interactive Calculators Suite -->
+<section id="calc-hub" class="calc-suite">
+<div class="calc-nav" role="tablist">
+<button class="calc-tab active" data-tab="gst" role="tab" aria-selected="true">✦ Live GST Calculator</button>
+<button class="calc-tab" data-tab="tds" role="tab" aria-selected="false">✦ Live TDS Calculator</button>
+<button class="calc-tab" data-tab="emi" role="tab" aria-selected="false">✦ Live EMI &amp; Loan Calculator</button>
+</div>
+
+<!-- GST Calculator -->
+<div class="calc-panel active" id="calc-gst" role="tabpanel">
+<div class="calc-grid">
+<div class="calc-form">
+<div class="calc-group">
+<label for="gst-amount">Invoice Base / Gross Amount (₹)</label>
+<input type="number" id="gst-amount" class="calc-input" value="100000" min="0" step="1000">
+</div>
+<div class="calc-group">
+<label>GST Rate</label>
+<select id="gst-rate" class="calc-select">
+<option value="5">5% (Essential Goods &amp; Services)</option>
+<option value="12">12% (Standard Concessional)</option>
+<option value="18" selected>18% (Standard Services &amp; Manufacturing)</option>
+<option value="28">28% (Luxury / De-merit Goods)</option>
+</select>
+</div>
+<div class="calc-group">
+<label>Supply Classification</label>
+<div class="calc-toggles" id="gst-supply-toggles">
+<button type="button" class="calc-tbtn active" data-supply="intra">Intra-State (CGST + SGST)</button>
+<button type="button" class="calc-tbtn" data-supply="inter">Inter-State (IGST)</button>
+</div>
+</div>
+<div class="calc-group">
+<label>Tax Calculation Mode</label>
+<div class="calc-toggles" id="gst-mode-toggles">
+<button type="button" class="calc-tbtn active" data-mode="exclusive">Exclusive (Add Tax)</button>
+<button type="button" class="calc-tbtn" data-mode="inclusive">Inclusive (Extract Tax)</button>
+</div>
+</div>
+</div>
+<div class="calc-result">
+<h4>Computation Summary</h4>
+<div class="res-row"><span>Taxable Net Amount</span><span id="gst-res-net">₹ 1,00,000.00</span></div>
+<div class="res-row"><span>CGST Amount</span><span id="gst-res-cgst">₹ 9,000.00</span></div>
+<div class="res-row"><span>SGST Amount</span><span id="gst-res-sgst">₹ 9,000.00</span></div>
+<div class="res-row"><span>IGST Amount</span><span id="gst-res-igst">₹ 0.00</span></div>
+<div class="res-row total"><span>Total Invoice Value</span><span id="gst-res-total">₹ 1,18,000.00</span></div>
+</div>
+</div>
+</div>
+
+<!-- TDS Calculator -->
+<div class="calc-panel" id="calc-tds" role="tabpanel">
+<div class="calc-grid">
+<div class="calc-form">
+<div class="calc-group">
+<label for="tds-amount">Gross Payment Amount (₹)</label>
+<input type="number" id="tds-amount" class="calc-input" value="150000" min="0" step="5000">
+</div>
+<div class="calc-group">
+<label for="tds-section">Statutory Section / Nature of Payment</label>
+<select id="tds-section" class="calc-select">
+<option value="194C-ind" data-rate="1" selected>Sec 194C — Contractor (Individual/HUF: 1%)</option>
+<option value="194C-oth" data-rate="2">Sec 194C — Contractor (Company/Firm: 2%)</option>
+<option value="194J-prof" data-rate="10">Sec 194J — Professional Fees (10%)</option>
+<option value="194J-tech" data-rate="2">Sec 194J — Technical Services (2%)</option>
+<option value="194I-rent" data-rate="10">Sec 194I — Rent on Land / Building (10%)</option>
+<option value="194I-mach" data-rate="2">Sec 194I — Rent on Plant &amp; Machinery (2%)</option>
+<option value="194H" data-rate="5">Sec 194H — Commission &amp; Brokerage (5%)</option>
+<option value="194A" data-rate="10">Sec 194A — Interest other than Securities (10%)</option>
+</select>
+</div>
+<div class="calc-group">
+<label>Deductee Status</label>
+<div class="calc-toggles">
+<button type="button" class="calc-tbtn active">Valid PAN Furnished (Standard Rate)</button>
+</div>
+</div>
+</div>
+<div class="calc-result">
+<h4>TDS Deduction Working</h4>
+<div class="res-row"><span>Gross Payable</span><span id="tds-res-gross">₹ 1,50,000.00</span></div>
+<div class="res-row"><span>Applicable TDS Rate</span><span id="tds-res-rate">1.00%</span></div>
+<div class="res-row"><span>TDS Deductible</span><span id="tds-res-tax">₹ 1,500.00</span></div>
+<div class="res-row total"><span>Net Amount to Remit</span><span id="tds-res-net">₹ 1,48,500.00</span></div>
+</div>
+</div>
+</div>
+
+<!-- EMI & Loan Calculator -->
+<div class="calc-panel" id="calc-emi" role="tabpanel">
+<div class="calc-grid">
+<div class="calc-form">
+<div class="calc-group">
+<label for="emi-principal">Loan Amount / Principal (₹)</label>
+<input type="number" id="emi-principal" class="calc-input" value="2500000" min="10000" step="50000">
+</div>
+<div class="calc-group">
+<label for="emi-rate">Annual Interest Rate (%)</label>
+<input type="number" id="emi-rate" class="calc-input" value="8.5" min="0.1" max="30" step="0.1">
+</div>
+<div class="calc-group">
+<label for="emi-tenure">Tenure (Years)</label>
+<input type="number" id="emi-tenure" class="calc-input" value="5" min="1" max="30" step="1">
+</div>
+</div>
+<div class="calc-result">
+<h4>Amortization Repayment</h4>
+<div class="res-row"><span>Principal Borrowed</span><span id="emi-res-principal">₹ 25,00,000.00</span></div>
+<div class="res-row"><span>Total Interest Payable</span><span id="emi-res-interest">₹ 5,77,480.00</span></div>
+<div class="res-row"><span>Monthly Equated EMI</span><span id="emi-res-monthly">₹ 51,291.33</span></div>
+<div class="res-row total"><span>Total Payable (P + I)</span><span id="emi-res-total">₹ 30,77,480.00</span></div>
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- Complete Statutory Directory -->
+<section id="directory">
+<p class="tag">Statutory Directory</p>
+<div class="dir-head">
+<div class="dir-tabs" id="dir-tabs">
+<button class="d-btn active" data-cat="all">All Items <small>(215)</small></button>
+<button class="d-btn" data-cat="Calculators">Calculators <small>(17)</small></button>
+<button class="d-btn" data-cat="Acts">Acts <small>(45)</small></button>
+<button class="d-btn" data-cat="Rules">Rules <small>(38)</small></button>
+<button class="d-btn" data-cat="Forms">Forms <small>(26)</small></button>
+<button class="d-btn" data-cat="Bulletins">Bulletins <small>(24)</small></button>
+<button class="d-btn" data-cat="Utilities">Utilities <small>(17)</small></button>
+<button class="d-btn" data-cat="Links">Portals <small>(4)</small></button>
+</div>
+<div class="search-box">
+<input type="text" id="dir-search" placeholder="Search 200+ statutes, rules, forms...">
+</div>
+</div>
+
+<div class="meta-status">
+<span id="dir-count-label">Showing 215 statutory links across all directories</span>
+<span>Links open authentic statutory resources on carohitprasad.com</span>
+</div>
+
+<div class="dir-container" id="dir-container"></div>
+</section>
+
+</main>
+
+<footer>
+<div class="ft">
+<div><img class="l" loading="lazy" src="https://carohitprasad.com/Image/calogo-ft.png" alt="CA logo"><h4>Rohit Prasad</h4><h5>Chartered Accountant</h5><small>DISA (ICAI) | Certified Forensic Auditor FAFD (ICAI) | B.Com (Honours)</small></div>
+<img class="qr" loading="lazy" src="https://carohitprasad.com/Image/qr-code.jpg" alt="QR code">
+</div>
+<div class="cp">
+<span>© 2025 Copyright www.carohitprasad.com. All Rights Reserved | Powered By <a href="http://webtel.in">Webtel Electrosoft Ltd.</a></span>
+<div style="display:flex;gap:20px">
+<a href="mailto:carohitprasad@gmail.com">carohitprasad@gmail.com</a>
+<a href="tel:+918697266146">+91 8697266146</a>
+</div>
+</div>
+</footer>
+
+<button id="top" aria-label="Back to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const ALL_LINKS = [{"title": "GST MRP Calculator", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/Gst_mrp_calculator/Gst_mrp_calculator.aspx"}, {"title": "GST Rate Calculator", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/Gst_rate_calculator/Gst_rate_calculator.aspx"}, {"title": "GST Calculator", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/GST_CALCULATOR/GST_CALCULATOR.aspx"}, {"title": "Tax Calculator", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/Tax_Calculator/cal_Income_Tax.aspx"}, {"title": "TDS Calculator", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/TDS_Calculator/TDSCalculator2026.aspx"}, {"title": "Calculate Net Profit", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/Calculate_Net_Profit/Calculate_Net_Profit.aspx"}, {"title": "Calculate Net Worth", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/Calculate_Net_Worth/Calculate_Net_Worth.aspx"}, {"title": "Calculate Effective Capital", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/Calculate_Effective_Capital/Calculate_Effective_Capital.aspx"}, {"title": "HRA", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/HRA/HRA.aspx"}, {"title": "NSC", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/NSC/Cal_NSC.aspx"}, {"title": "EMI", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/EMI/EMI.aspx"}, {"title": "Auto Loan Calculator", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/Auto_Loan_Calculator/AutoLoan.aspx"}, {"title": "Home Loan Calculator", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/Home_Loan_Calculator/HomeLoanCalculator.aspx"}, {"title": "Get No. Of Installment", "category": "Calculators", "subcategory": "Calculators", "url": "https://carohitprasad.com/resources/Calculators/Get_No._Of_Instalment/Get_No_Of_Instalment.aspx"}, {"title": "Developers Calculator", "category": "Calculators", "subcategory": "RERA Calculator", "url": "https://carohitprasad.com/resources/Calculators/RERA_Calculator/Developers_Calculator/RERADEVELOPER.aspx"}, {"title": "Home Buyer Delay Interest", "category": "Calculators", "subcategory": "RERA Calculator", "url": "https://carohitprasad.com/resources/Calculators/RERA_Calculator/HomeBuyerDelayIntrest_Calculator/HomeBuyerDelayIntrest.aspx"}, {"title": "Home Buyer Refund", "category": "Calculators", "subcategory": "RERA Calculator", "url": "https://carohitprasad.com/resources/Calculators/RERA_Calculator/HomeBuyerRefund/HomeBuyerRefund.aspx"}, {"title": "RBI SEBI", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/RBISEBI/RBISEBI.aspx"}, {"title": "Notification", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/notificationsearch/Bulletins/Notification/BullNotification/Notification.aspx"}, {"title": "Circular", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/notificationsearch/Bulletins/Circular/BullNotification/Circular.aspx"}, {"title": "Income Tax", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/Income_Tax/Income_Tax.aspx"}, {"title": "Service Tax", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/Service_Tax/Service_Tax.aspx"}, {"title": "Central Sales Tax", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/Central_Sales_Tax/Central_Sales_Tax.aspx"}, {"title": "Excise Matters", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/Excise_Matters/Excise_Matters.aspx"}, {"title": "Customs", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/Customs/Customs.aspx"}, {"title": "Company Law", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/Corporate_Matters/Corporate_Matters.aspx"}, {"title": "Labour Laws", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/Labour_Laws/Labour_Laws.aspx"}, {"title": "FEMA", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/F_E_M_A/F_E_M_A.aspx"}, {"title": "The LLP Act 2008", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/News_on_LLP/News_on_LLP.aspx"}, {"title": "Accounting Standards (Ind AS)", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/Accounting_Standards_INDAS/.aspx"}, {"title": "Others", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/Other/Other.aspx"}, {"title": "GST", "category": "Bulletins", "subcategory": "Bulletins", "url": "https://carohitprasad.com/resources/Bulletins/GST/GST.aspx"}, {"title": "Delhi VAT", "category": "Bulletins", "subcategory": "VAT", "url": "https://carohitprasad.com/resources/Bulletins/Delhi_VAT/Delhi_VAT.aspx"}, {"title": "Maharashtra VAT", "category": "Bulletins", "subcategory": "VAT", "url": "https://carohitprasad.com/resources/Bulletins/Mumbai_VAT/.aspx"}, {"title": "Gujarat VAT", "category": "Bulletins", "subcategory": "VAT", "url": "https://carohitprasad.com/resources/Bulletins/Gujarat_VAT/.aspx"}, {"title": "Telangana VAT", "category": "Bulletins", "subcategory": "VAT", "url": "https://carohitprasad.com/resources/Bulletins/Telangana_VAT/.aspx"}, {"title": "Tamil Nadu VAT", "category": "Bulletins", "subcategory": "VAT", "url": "https://carohitprasad.com/resources/Bulletins/TamilNadu_VAT/.aspx"}, {"title": "IGST", "category": "Bulletins", "subcategory": "VAT", "url": "https://carohitprasad.com/resources/Bulletins/IGST/.aspx"}, {"title": "UTGST", "category": "Bulletins", "subcategory": "VAT", "url": "https://carohitprasad.com/resources/Bulletins/UTGST/.aspx"}, {"title": "Compensation Cess", "category": "Bulletins", "subcategory": "VAT", "url": "https://carohitprasad.com/resources/Bulletins/Compensation_Cess/.aspx"}, {"title": "IBC Regulation", "category": "Bulletins", "subcategory": "VAT", "url": "https://carohitprasad.com/resources/Bulletins/IBC_Regulation/.aspx"}, {"title": "Rates of TDS", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/Rates_of_TDS/Rates_of_TDS.aspx"}, {"title": "TDS Rates for Non Resident 195", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/TDS_Rates_for_NRI_us_195/.aspx"}, {"title": "Rates of Income Tax", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/Rates_of_Income_Tax/Rates_of_Income_Tax.aspx"}, {"title": "Depreciation Rates Companies Act", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/RATES_OF_DEPRECIATION/RATES_OF_DEPRECIATION.aspx"}, {"title": "Depreciation Rates Income Tax Act", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/RATES_OF_DEPRECIATION_2/RATES_OF_DEPRECIATION_2.aspx"}, {"title": "ROC Filing Fees (Cos Act, 2013)", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/Filingfees/Filingfees.aspx"}, {"title": "ROC Fee Structure (Cos Act, 2013)", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/Penalty_for_Late_Filing_in_ROC/Penalty_for_Late_Filing_in_ROC.aspx"}, {"title": "Cost Inflation Index", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/COST_INFLATION_INDEX/COST_INFLATION_INDEX.aspx"}, {"title": "IFSC Codes", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/IFSC_Codes/IFSC_Codes.aspx"}, {"title": "MICR Codes", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/MICR_Codes/MICR_Codes.aspx"}, {"title": "Rates of NSC Interest", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/CALCULATION_OF_INTEREST_ON_NSC/CALCULATION_OF_INTEREST_ON_NSC.aspx"}, {"title": "Gold and Silver Rates", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/Gold_Silver_Rates/Gold_Silver_Rates.aspx"}, {"title": "Rates of Stamp Duty", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/Rates_of_stamp_duty/Rates_of_stamp_duty.aspx"}, {"title": "LLP Fees", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/Limited_Liability_Partnership_Fees/Limited_Liability_Partnership_Fees.aspx"}, {"title": "National Industries Classification", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/NIC/NIC.aspx"}, {"title": "HSN Rate List", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/HSN_RATE_LIST/HSN_RATE_LIST.aspx"}, {"title": "Deduction u/s 80TTA Vs 80TTB", "category": "Utilities", "subcategory": "Utilities", "url": "https://carohitprasad.com/resources/Utilities/Comparison_of_Deduction_Under_Section_80TTA_and_80TTB/Comparison_of_Deduction_Under_Section_80TTA_and_80TTB.aspx"}, {"title": "Quick Links", "category": "Links", "subcategory": "Links", "url": "https://carohitprasad.com/resources/Links/Quick_Link/Quick_Link.aspx"}, {"title": "Important Links", "category": "Links", "subcategory": "Links", "url": "https://carohitprasad.com/resources/Links/important_links/important_links.aspx"}, {"title": "GST/VAT Links", "category": "Links", "subcategory": "Links", "url": "https://carohitprasad.com/resources/Links/Vat_Links/Vat_Links.aspx"}, {"title": "Ease Of Doing Business", "category": "Links", "subcategory": "Links", "url": "https://carohitprasad.com/resources/Links/EASE_OF_DOING_BUSINESS/EASE_OF_DOING_BUSINESS.aspx"}, {"title": "Income Tax Act", "category": "Acts", "subcategory": "Direct Tax", "url": "https://carohitprasad.com/laws/-26/Income_Tax_Act.aspx"}, {"title": "Wealth Tax Act", "category": "Acts", "subcategory": "Direct Tax", "url": "https://carohitprasad.com/laws/-75/Wealth_Tax_Act.aspx"}, {"title": "Income Declaration Scheme 2016", "category": "Acts", "subcategory": "Direct Tax", "url": "https://carohitprasad.com/laws/-157/Income_Declaration_Scheme_2016.aspx"}, {"title": "Income Tax 2025", "category": "Acts", "subcategory": "Direct Tax", "url": "https://carohitprasad.com/laws/-260/Income_tax_2025.aspx"}, {"title": "Service Tax(Finance Act, 1994)", "category": "Acts", "subcategory": "Indirect Tax", "url": "https://carohitprasad.com/laws/-30/Service_Tax_Act.aspx"}, {"title": "Central Sales Tax Act, 1956", "category": "Acts", "subcategory": "Indirect Tax", "url": "https://carohitprasad.com/laws/-36/Central_Sales_Tax_Act,_1956.aspx"}, {"title": "The Central Excise Act, 1944", "category": "Acts", "subcategory": "Indirect Tax", "url": "https://carohitprasad.com/laws/-40/The_Central_Excise_Act,_1944.aspx"}, {"title": "Customs Act, 1962", "category": "Acts", "subcategory": "Indirect Tax", "url": "https://carohitprasad.com/laws/-53/Customs_Act,_1962.aspx"}, {"title": "Entry Tax Act", "category": "Acts", "subcategory": "Indirect Tax", "url": "https://carohitprasad.com/laws/-102/Entry_Tax_Act.aspx"}, {"title": "Companies Act, 2013", "category": "Acts", "subcategory": "Corporate Laws", "url": "https://carohitprasad.com/laws/-103/Companies_Act_2013.aspx"}, {"title": "Companies Act, 1956", "category": "Acts", "subcategory": "Corporate Laws", "url": "https://carohitprasad.com/laws/-42/Companies_Act,_1956.aspx"}, {"title": "LLP ACT", "category": "Acts", "subcategory": "Corporate Laws", "url": "https://carohitprasad.com/laws/-48/The_Limited_Liability_Partnership_ACT,_2008.aspx"}, {"title": "SEBI Act, 1992", "category": "Acts", "subcategory": "Corporate Laws", "url": "https://carohitprasad.com/laws/-59/The_Securities_and_Exchange_Board_of_India_Act,_1992.aspx"}, {"title": "Delhi Value Added Tax Act, 2004", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-32/Delhi_Value_Added_Tax_Act,_2004.aspx"}, {"title": "MVAT Act, 2002", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-39/Maharashtra_Value_Added_Tax_Act_(2002).aspx"}, {"title": "West Bengal VAT Act, 2003", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-49/West_Bengal_Value_Added_Tax_Act,_2003.aspx"}, {"title": "Tamil Nadu VAT ACT, 2006", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-152/Tamilnadu_VAT_ACT_2006.aspx"}, {"title": "Karnataka Value Added Tax Act, 2003", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-89/Karnataka_Value_Added_Tax_Act,_2003.aspx"}, {"title": "Gujarat Value Added Tax Act, 2003", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-150/Gujarat_Value_Added_Tax_Act_2003.aspx"}, {"title": "UP VAT Act, 2008", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-46/The_Uttar_Pradesh_Value_Added_Tax_Act_2008.aspx"}, {"title": "Rajasthan Value Added Tax Act, 2003", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-94/Rajasthan_Value_Added_Tax_Act,_2003.aspx"}, {"title": "Punjab Value Added Tax Act", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-65/Punjab_Value_Added_Tax_Act.aspx"}, {"title": "Haryana Value Added Tax Act", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-68/Haryana_Value_Added_Tax_Act.aspx"}, {"title": "Telangana VAT Act 2005", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-148/Telangana_VAT_Act_2005.aspx"}, {"title": "Andhra Pradesh VAT Act, 2005", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-81/Andhra_Pradesh_Value_Added_Tax_Act,_2005.aspx"}, {"title": "Bihar Value Added Tax Act, 2005", "category": "Acts", "subcategory": "VAT Laws", "url": "https://carohitprasad.com/laws/-91/Bihar_Value_Added_Tax_Act,_2005.aspx"}, {"title": "ESI Act, 1948", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-57/The_Employees_State_Insurance_Act,_1948.aspx"}, {"title": "PF Act, 1952", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-58/The_Employees_Provident_Funds_and_Miscellaneous_Provisions_Act,_1952.aspx"}, {"title": "Profession Tax Act", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-98/Profession_Tax_Act.aspx"}, {"title": "The Indian Partnership Act, 1932", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-114/The_Indian_Partnership_Act_1932.aspx"}, {"title": "Societies Registration Act, 1860", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-116/Societies_Registration_Act_1860.aspx"}, {"title": "Competition Act, 2002", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-118/Competition_Act_2002.aspx"}, {"title": "Reserve Bank of India Act, 1934", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-119/Reserve_Bank_of_India_Act_1934.aspx"}, {"title": "MRTP Act, 1969", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-120/Monopolies_and_Restrictive_Trade_Practices_Act_1969.aspx"}, {"title": "Equalisation Levy Act, 2016", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-154/Equalisation_Levy_Act_2016.aspx"}, {"title": "Right To Information Act, 2005", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-33/Right_To_Information_Act,_2005.aspx"}, {"title": "FEMA, 1999", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-101/Foreign_Exchange_Management_Act_1999.aspx"}, {"title": "Maharashtra RERA", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-210/Maharashtra_Real_Estate_Regulatory_Authority_and_Rules.aspx"}, {"title": "RERA, 2016", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-214/THE_REAL_ESTATE_REGULATION_AND_DEVELOPMENT_ACT_2016.aspx"}, {"title": "Insolvency & Bankruptcy Code, 2016", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-220/The_Insolvency_and_Bankruptcy_Code_2016.aspx"}, {"title": "Benami Property Act 1988", "category": "Acts", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-244/Prohibition_Of_Benami_Property_Transaction_Act_1988.aspx"}, {"title": "IGST Act, 2017", "category": "Acts", "subcategory": "GST Laws", "url": "https://carohitprasad.com/laws/-162/IGST_Act_2017.aspx"}, {"title": "CGST Act, 2017", "category": "Acts", "subcategory": "GST Laws", "url": "https://carohitprasad.com/laws/-164/Central_Goods_and_Services_Tax_Act_2017.aspx"}, {"title": "UTGST Act, 2017", "category": "Acts", "subcategory": "GST Laws", "url": "https://carohitprasad.com/laws/-186/Union_Territory_Goods_and_Services_Tax_Act_2017.aspx"}, {"title": "GST (Compensation to States) Act", "category": "Acts", "subcategory": "GST Laws", "url": "https://carohitprasad.com/laws/-187/GST_Compensation_to_States_Act_2017.aspx"}, {"title": "Income Tax Rules", "category": "Rules", "subcategory": "Direct Tax Rules", "url": "https://carohitprasad.com/laws/-29/Income_Tax_Rules.aspx"}, {"title": "Wealth Tax Rules 1957", "category": "Rules", "subcategory": "Direct Tax Rules", "url": "https://carohitprasad.com/laws/-76/Wealth_Tax_Rules_1957.aspx"}, {"title": "Income Declaration Scheme Rules 2016", "category": "Rules", "subcategory": "Direct Tax Rules", "url": "https://carohitprasad.com/laws/-155/Income_Declaration_Scheme_Rules_2016.aspx"}, {"title": "GST Valuation Rules , 2016", "category": "Rules", "subcategory": "Indirect Tax Rules", "url": "https://carohitprasad.com/laws/-163/GST_Valuation_Rules_2016.aspx"}, {"title": "Service Tax Rules", "category": "Rules", "subcategory": "Indirect Tax Rules", "url": "https://carohitprasad.com/laws/-31/Service_Tax_Rules.aspx"}, {"title": "CST (Delhi) Rules, 2005", "category": "Rules", "subcategory": "Indirect Tax Rules", "url": "https://carohitprasad.com/laws/-37/Central_Sales_Tax_(Delhi)_Rules,_2005.aspx"}, {"title": "CST (Maharashtra) Rules", "category": "Rules", "subcategory": "Indirect Tax Rules", "url": "https://carohitprasad.com/laws/-41/Central_Sales_Tax_(Maharashtra)_Rules.aspx"}, {"title": "Customs Valuation Rules", "category": "Rules", "subcategory": "Indirect Tax Rules", "url": "https://carohitprasad.com/laws/-55/Customs_Valuation_Rules.aspx"}, {"title": "Cenvat Credit Rules, 2017", "category": "Rules", "subcategory": "Indirect Tax Rules", "url": "https://carohitprasad.com/laws/-133/Cenvat_Credit_Rules_2017.aspx"}, {"title": "Entry Tax Rules", "category": "Rules", "subcategory": "Indirect Tax Rules", "url": "https://carohitprasad.com/laws/-96/Entry_Tax_Rules.aspx"}, {"title": "Companies Rules, 2014", "category": "Rules", "subcategory": "Corporate Laws Rules", "url": "https://carohitprasad.com/laws/-104/Companies_Rules_2014.aspx"}, {"title": "LLP Rules, 2009", "category": "Rules", "subcategory": "Corporate Laws Rules", "url": "https://carohitprasad.com/laws/-84/Limited_Liability_Partnership_Rules,_2009.aspx"}, {"title": "LLP Winding up Rules, 2012", "category": "Rules", "subcategory": "Corporate Laws Rules", "url": "https://carohitprasad.com/laws/-111/LLP_Winding_up_Rules_2012.aspx"}, {"title": "Cos Unpaid Dividend Rules, 1978", "category": "Rules", "subcategory": "Corporate Laws Rules", "url": "https://carohitprasad.com/laws/-115/The_Companies_Unpaid_Dividend_Rules_1978.aspx"}, {"title": "Delhi VAT Rules, 2005", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-35/Delhi_Value_Added_Tax_Rules,_2005.aspx"}, {"title": "Maharashtra VAT Rules, 2005", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-38/Maharashtra_Value_Added_Tax_Rules,_2005.aspx"}, {"title": "West Bengal VAT Rules, 2005", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-50/The_West_Bengal_Value_Added_Tax_Rules,_2005.aspx"}, {"title": "Tamil nadu VAT Rules, 2007", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-153/Tamilnadu_VAT_Rules_2007.aspx"}, {"title": "Karnataka VAT Rules, 2005", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-88/Karnataka_Value_Added_Tax_Rules,_2005.aspx"}, {"title": "Gujarat VAT Rules, 2006", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-151/Gujarat_Value_Added_Tax_Rules_2006.aspx"}, {"title": "Uttar Pradesh VAT Rules, 2008", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-56/The_Uttar_Pradesh_Value_Added_Tax_Rules,_2008.aspx"}, {"title": "Rajasthan VAT Rules, 2006", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-95/Rajasthan_Value_Added_Tax_Rules,_2006.aspx"}, {"title": "Punjab VAT Rules", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-66/Punjab_Value_Added_Tax_Rules.aspx"}, {"title": "Haryana VAT Rules, 2003", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-83/Haryana_Value_Added_Tax_Rules,_2003.aspx"}, {"title": "Telangana VAT Rules 2005", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-149/Telangna_VAT_Rules_2005.aspx"}, {"title": "Andhra Pradesh VAT Rules, 2005", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-82/Andhra_Pradesh_Value_Added_Tax_Rules,_2005.aspx"}, {"title": "Bihar Value Added Tax Rules, 2005", "category": "Rules", "subcategory": "VAT Laws Rules", "url": "https://carohitprasad.com/laws/-90/Bihar_Value_Added_Tax_Rules,_2005.aspx"}, {"title": "Profession Tax Rules", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-100/Profession_Tax_Rules.aspx"}, {"title": "NBFC Deposits Directions, 1998", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-126/NBFC_Acceptance_of_Public_Deposits_Reserve_Bank_Directions_1998.aspx"}, {"title": "NBFC & Misc NBC (Advt) Rules, 1977", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-127/NBFC_and_Miscellaneous_Non-Banking_Companies_Advertisement_Rules_1977.aspx"}, {"title": "NBFC Auditor Report Directions, 2008", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-128/Non-Banking_Financial_Companies_Auditors_Report_Reserve_Bank_Directions_2008.aspx"}, {"title": "Delhi Labour Welfare Fund Rules, 1997", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-129/Delhi_Labour_Welfare_Fund_Rules_1997.aspx"}, {"title": "Cost records and audit Rules, 2014", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-130/Cost_records_and_audit_Rules_2014.aspx"}, {"title": "Baggage Rules, 2016", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-54/Baggage_Amendment_Rules_2016.aspx"}, {"title": "Equalisation Levy Rules, 2016", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-156/Equalisation_Levy_Rules_2016.aspx"}, {"title": "NCLT And NCLAT Rules", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-216/NCLT_And_NCLAT_Rules.aspx"}, {"title": "Insolvency & Bankruptcy Rules", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-243/The_Insolvency_and_Bankruptcy_of_India_Rules.aspx"}, {"title": "Benami Property Rules, 2016", "category": "Rules", "subcategory": "Other Statutes", "url": "https://carohitprasad.com/laws/-245/Prohibition_Of_Benami_Property_Rules_Transaction_Rules_2016.aspx"}, {"title": "CGST Rules, 2017", "category": "Rules", "subcategory": "GST Rules", "url": "https://carohitprasad.com/laws/-193/Central_Goods_and_Services_Tax_rule_2017.aspx"}, {"title": "IGST Rules 2017", "category": "Rules", "subcategory": "GST Rules", "url": "https://carohitprasad.com/laws/-246/IGST_Rules_2017.aspx"}, {"title": "Income Tax Forms", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/Income_Tax_Forms/Income_Tax_Forms.aspx"}, {"title": "ROC Forms (Cos Act, 2013)", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/ROC_Forms_As_per_Companies_Act_2013/ROC_Forms_As_per_Companies_Act_2013.aspx"}, {"title": "ROC Forms (Cos Act, 1956)", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/ROC_Forms_1956/ROC_Forms_1956.aspx"}, {"title": "Income Declaration Forms", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/income_declaration_form/income_declaration_form.aspx"}, {"title": "Wealth Tax Forms", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/Wealth_Tax_Forms/Wealth_Tax_Forms.aspx"}, {"title": "Service Tax Forms", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/Service_Tax_Forms/Service_Tax_Forms.aspx"}, {"title": "Companies Unpaid Dividend Forms", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/Companies_Unpaid_Dividend_Forms/Companies_Unpaid_Dividend_Forms.aspx"}, {"title": "NBFCs Forms", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/NBFC_Forms/NBFC_Forms.aspx"}, {"title": "LLP Winding up", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/LLP_winding_up_forms/LLP_winding_up_forms.aspx"}, {"title": "FEMA Forms", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/FEMA/FEMA.aspx"}, {"title": "LLP Forms", "category": "Forms", "subcategory": "Statutory Forms", "url": "https://carohitprasad.com/resources/Forms/LLP_Forms/LLP_Forms.aspx"}, {"title": "Accounts and Records", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Accounts_and_Records/Accounts_and_Records.aspx"}, {"title": "GST Forms", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/GST_Forms/GST_Forms.aspx"}, {"title": "Advance Ruling", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Advance_Rulling/Advance_Rulling.aspx"}, {"title": "Appeals and Revision", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Appeals_and_Revision/Appeals_and_Revision.aspx"}, {"title": "Assessment and Audit", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Assessment_and_Audit/Assessment_and_Audit.aspx"}, {"title": "Composition", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Composition_Forms/Composition_Forms.aspx"}, {"title": "Demands and Recovery", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Demands_and_recovery/Demands_and_recovery.aspx"}, {"title": "Input Tax Credit", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Input_Tax_Credit_Forms/Input_Tax_Credit_Forms.aspx"}, {"title": "Inspection, Search and Seizure", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Inspection_Search_and_Seizure/Inspection_Search_and_Seizure.aspx"}, {"title": "Offences and Penalties", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Offences_and_Penalties/Offences_and_Penalties.aspx"}, {"title": "Payment of Tax", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Payment_of_Tax/Payment_of_Tax.aspx"}, {"title": "Refund", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Refund/Refund.aspx"}, {"title": "Registration", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Registration_Forms/Registration_Forms.aspx"}, {"title": "Returns", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Returns/Returns.aspx"}, {"title": "Transitional Provisions", "category": "Forms", "subcategory": "CGST Forms", "url": "https://carohitprasad.com/resources/Forms/CGST_Forms/Transitional_Provisions/Transitional_Provisions.aspx"}];
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// 1. Calculator Tabs logic
+const calcTabs = document.querySelectorAll('.calc-tab');
+const calcPanels = document.querySelectorAll('.calc-panel');
+calcTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    calcTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+    calcPanels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+    const target = document.getElementById('calc-' + tab.dataset.tab);
+    if(target) target.classList.add('active');
+  });
+});
+
+// 2. GST Calculator Engine
+const gstAmountInput = document.getElementById('gst-amount');
+const gstRateSelect = document.getElementById('gst-rate');
+const gstSupplyToggles = document.querySelectorAll('#gst-supply-toggles .calc-tbtn');
+const gstModeToggles = document.querySelectorAll('#gst-mode-toggles .calc-tbtn');
+let gstSupply = 'intra', gstMode = 'exclusive';
+
+function fmt(n) {
+  return '₹ ' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function calcGST() {
+  const raw = parseFloat(gstAmountInput.value) || 0;
+  const rate = parseFloat(gstRateSelect.value) || 0;
+  let net = 0, tax = 0, total = 0;
+
+  if(gstMode === 'exclusive') {
+    net = raw;
+    tax = (net * rate) / 100;
+    total = net + tax;
+  } else {
+    total = raw;
+    net = (total * 100) / (100 + rate);
+    tax = total - net;
+  }
+
+  let cgst = 0, sgst = 0, igst = 0;
+  if(gstSupply === 'intra') {
+    cgst = tax / 2;
+    sgst = tax / 2;
+  } else {
+    igst = tax;
+  }
+
+  document.getElementById('gst-res-net').textContent = fmt(net);
+  document.getElementById('gst-res-cgst').textContent = fmt(cgst);
+  document.getElementById('gst-res-sgst').textContent = fmt(sgst);
+  document.getElementById('gst-res-igst').textContent = fmt(igst);
+  document.getElementById('gst-res-total').textContent = fmt(total);
+}
+
+gstAmountInput.addEventListener('input', calcGST);
+gstRateSelect.addEventListener('change', calcGST);
+
+gstSupplyToggles.forEach(b => b.addEventListener('click', () => {
+  gstSupplyToggles.forEach(btn => btn.classList.remove('active'));
+  b.classList.add('active');
+  gstSupply = b.dataset.supply;
+  calcGST();
+}));
+
+gstModeToggles.forEach(b => b.addEventListener('click', () => {
+  gstModeToggles.forEach(btn => btn.classList.remove('active'));
+  b.classList.add('active');
+  gstMode = b.dataset.mode;
+  calcGST();
+}));
+
+// 3. TDS Calculator Engine
+const tdsAmountInput = document.getElementById('tds-amount');
+const tdsSectionSelect = document.getElementById('tds-section');
+
+function calcTDS() {
+  const gross = parseFloat(tdsAmountInput.value) || 0;
+  const opt = tdsSectionSelect.selectedOptions[0];
+  const rate = parseFloat(opt.dataset.rate) || 0;
+  const tax = (gross * rate) / 100;
+  const net = gross - tax;
+
+  document.getElementById('tds-res-gross').textContent = fmt(gross);
+  document.getElementById('tds-res-rate').textContent = rate.toFixed(2) + '%';
+  document.getElementById('tds-res-tax').textContent = fmt(tax);
+  document.getElementById('tds-res-net').textContent = fmt(net);
+}
+
+tdsAmountInput.addEventListener('input', calcTDS);
+tdsSectionSelect.addEventListener('change', calcTDS);
+
+// 4. EMI Calculator Engine
+const emiPrincipalInput = document.getElementById('emi-principal');
+const emiRateInput = document.getElementById('emi-rate');
+const emiTenureInput = document.getElementById('emi-tenure');
+
+function calcEMI() {
+  const p = parseFloat(emiPrincipalInput.value) || 0;
+  const annualRate = parseFloat(emiRateInput.value) || 0;
+  const years = parseFloat(emiTenureInput.value) || 0;
+
+  const r = (annualRate / 12) / 100;
+  const n = years * 12;
+
+  let emi = 0;
+  if(r > 0 && n > 0 && p > 0) {
+    emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  } else if(n > 0 && p > 0) {
+    emi = p / n;
+  }
+
+  const total = emi * n;
+  const interest = total - p;
+
+  document.getElementById('emi-res-principal').textContent = fmt(p);
+  document.getElementById('emi-res-monthly').textContent = fmt(emi);
+  document.getElementById('emi-res-interest').textContent = fmt(interest > 0 ? interest : 0);
+  document.getElementById('emi-res-total').textContent = fmt(total > 0 ? total : p);
+}
+
+emiPrincipalInput.addEventListener('input', calcEMI);
+emiRateInput.addEventListener('input', calcEMI);
+emiTenureInput.addEventListener('input', calcEMI);
+
+// Run initial calculations
+calcGST();
+calcTDS();
+calcEMI();
+
+// 5. Directory Search & Tabs
+const dirContainer = document.getElementById('dir-container');
+const dirSearch = document.getElementById('dir-search');
+const dirTabs = document.querySelectorAll('.d-btn');
+const dirCountLabel = document.getElementById('dir-count-label');
+
+let activeDirCat = 'all';
+let dirQuery = '';
+
+function renderDirectory(list) {
+  dirCountLabel.textContent = `Showing ${list.length} statutory link${list.length === 1 ? '' : 's'}`;
+  if(list.length === 0) {
+    dirContainer.innerHTML = `<div style="text-align:center;padding:10vh 0;color:var(--mut)"><p style="font-size:1.15rem;margin-bottom:8px">No statutory resources match your query.</p><p style="font:.75rem monospace">Try searching for "Income Tax", "GST", "Depreciation", "TDS", or "Forms".</p></div>`;
+    return;
+  }
+
+  // Group by category then subcategory
+  const grouped = {};
+  list.forEach(item => {
+    const key = item.category + (item.subcategory && item.subcategory !== item.category ? ' — ' + item.subcategory : '');
+    if(!grouped[key]) grouped[key] = [];
+    grouped[key].push(item);
+  });
+
+  dirContainer.innerHTML = Object.entries(grouped).map(([groupTitle, items]) => `
+    <div class="subcat-block">
+      <div class="subcat-title">
+        <span>${groupTitle}</span>
+        <small>${items.length} item${items.length === 1 ? '' : 's'}</small>
+      </div>
+      <div class="links-grid">
+        ${items.map(it => `
+          <a class="link-card" href="${it.url}" target="_blank" rel="noopener noreferrer" title="View ${it.title}">
+            <span>${it.title}</span>
+            <i>↗</i>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function applyDirFilter() {
+  let filtered = ALL_LINKS;
+  if(activeDirCat !== 'all') {
+    filtered = filtered.filter(it => it.category === activeDirCat);
+  }
+  if(dirQuery.trim()) {
+    const q = dirQuery.toLowerCase();
+    filtered = filtered.filter(it => 
+      it.title.toLowerCase().includes(q) || 
+      it.category.toLowerCase().includes(q) || 
+      (it.subcategory || '').toLowerCase().includes(q)
+    );
+  }
+  renderDirectory(filtered);
+}
+
+dirTabs.forEach(btn => {
+  btn.addEventListener('click', () => {
+    dirTabs.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeDirCat = btn.dataset.cat;
+    applyDirFilter();
+  });
+});
+
+dirSearch.addEventListener('input', e => {
+  dirQuery = e.target.value;
+  if(dirQuery.trim() && activeDirCat !== 'all') {
+    activeDirCat = 'all';
+    dirTabs.forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  }
+  applyDirFilter();
+});
+
+renderDirectory(ALL_LINKS);
+
+// cursor
+if(!RM && matchMedia('(hover:hover)').matches) {
+  const cd = document.getElementById('cd'), cr = document.getElementById('cr');
+  const rx = gsap.quickTo(cr, 'x', {duration:.4}), ry = gsap.quickTo(cr, 'y', {duration:.4});
+  addEventListener('mousemove', e => { gsap.set(cd, {x:e.clientX, y:e.clientY}); rx(e.clientX); ry(e.clientY); });
+  document.addEventListener('mouseover', e => {
+    if(e.target.closest('a, button, .subcat-block, input, select')) cr.classList.add('h');
+    else cr.classList.remove('h');
+  });
+}
+
+// reveals
+if(!RM) {
+  gsap.from('.pghero .big .ln', {yPercent:100, duration:1.1, stagger:.1, ease:'expo.out'});
+  gsap.from('.pghero .kick, .pghero .sub', {opacity:0, y:25, duration:.9, delay:.3, stagger:.1});
+}
+
+// back to top
+const tp = document.getElementById('top');
+addEventListener('scroll', () => tp.classList.toggle('on', scrollY > innerHeight), {passive:true});
+tp.onclick = () => scrollTo({top:0, behavior:RM?'auto':'smooth'});
+</script>
+</body>
+</html>
