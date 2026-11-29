@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statutory Acts &amp; Procedural Rules Library | CA Rohit Prasad</title>
+<meta name="description" content="Official repository of 85 Indian Acts and Procedural Rules covering Income Tax, GST, Companies Act, RERA, and Commercial Laws.">
+<style>
+
+:root{--bg:#0b0b0c;--bg2:#141416;--bg3:#1c1c20;--fg:#f4f1ea;--mut:#8d8a84;--ac:#e8b04a;--ln:rgba(255,255,255,.12);--gr:#27c93f;--rd:#ff5f56}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Inter,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.skip{position:absolute;left:-999px;top:0;background:var(--ac);color:#000;padding:10px;z-index:200}.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+
+/* nav & hamburger */
+nav{position:fixed;top:0;left:0;right:0;z-index:110;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;background:rgba(11,11,12,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln);transition:background .3s,padding .3s}
+nav .lg img{height:34px;filter:invert(1) grayscale(1)}
+nav ul.nav-links{display:flex;gap:2.2vw;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{position:relative}nav ul a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s}nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1);transform-origin:left}
+nav ul a.active{color:var(--ac)}
+.hbg{display:none;background:rgba(20,20,22,.7);border:1px solid var(--ln);backdrop-filter:blur(8px);width:44px;height:44px;border-radius:50%;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;z-index:120}
+.hbg span{display:block;width:20px;height:2px;background:var(--fg);border-radius:2px;transition:transform .3s ease,opacity .3s ease,background .3s ease}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--ac)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--ac)}
+
+/* mobile menu overlay */
+#mob-menu{position:fixed;inset:0;z-index:105;background:rgba(11,11,12,.97);backdrop-filter:blur(24px);opacity:0;pointer-events:none;transition:opacity .35s ease;display:flex;flex-direction:column;justify-content:space-between;padding:12vh 6vw 5vh}
+#mob-menu.active{opacity:1;pointer-events:auto}
+#mob-menu ul{list-style:none;display:flex;flex-direction:column;gap:3vh}
+#mob-menu ul a{font-size:clamp(1.6rem,7vw,2.5rem);font-weight:700;letter-spacing:-.03em;text-transform:uppercase;color:var(--fg);display:flex;align-items:baseline;gap:14px;transition:color .3s,transform .3s}
+#mob-menu ul a span{font:.75rem monospace;color:var(--ac);letter-spacing:.2em}
+#mob-menu ul a.active,#mob-menu ul a:hover{color:var(--ac);transform:translateX(8px)}
+.mob-meta{border-top:1px solid var(--ln);padding-top:3vh;display:flex;flex-direction:column;gap:10px}
+.mob-meta small{font:.7rem monospace;color:var(--mut);letter-spacing:.2em;text-transform:uppercase}
+.mob-meta .ph-num{font-size:1.15rem;font-weight:600;color:var(--fg)}
+.mob-meta .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:99px;background:var(--ac);color:#000;font:.78rem monospace;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-align:center;margin-top:6px}
+
+@media(max-width:900px){
+ nav{padding:16px 5vw}
+ nav ul.nav-links{display:none}
+ .hbg{display:flex}
+ nav .lg img{height:30px}
+}
+
+/* layout */
+.pad{padding:14vh 4vw 8vh;max-width:1400px;margin:0 auto}
+.crumbs{display:flex;gap:10px;align-items:center;font:.72rem monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:2vh;flex-wrap:wrap}
+.crumbs a{color:var(--ac)}
+.tag{font:.72rem monospace;letter-spacing:.3em;color:var(--ac);text-transform:uppercase;margin-bottom:2vh;display:flex;gap:14px;align-items:center}.tag::after{content:"";width:40px;height:1px;background:var(--ac)}
+.big-title{font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:2vh}
+.big-title em{font-style:normal;color:var(--ac)}
+.sub-desc{color:var(--mut);max-width:75ch;line-height:1.6;font-size:1.02rem;margin-bottom:4vh}
+
+/* Utility Card / Controls */
+.util-card{background:var(--bg2);border:1px solid var(--ln);border-radius:24px;padding:36px;box-shadow:0 30px 80px rgba(0,0,0,.6);margin-bottom:6vh}
+@media(max-width:768px){.util-card{padding:20px;border-radius:16px}}
+
+.table-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.search-box{background:var(--bg);border:1px solid var(--ln);color:var(--fg);padding:12px 20px;border-radius:99px;font-size:.9rem;outline:none;width:100%;max-width:380px;transition:border-color .3s}
+.search-box:focus{border-color:var(--ac)}
+.tb-actions{display:flex;gap:12px}
+.btn-sm{background:var(--bg3);border:1px solid var(--ln);color:var(--fg);padding:10px 18px;border-radius:99px;font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.btn-sm:hover{border-color:var(--ac);color:var(--ac)}
+
+/* Styled Tables */
+.table-responsive{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--ln)}
+table.data-table{width:100%;border-collapse:collapse;font-size:.92rem;text-align:left}
+table.data-table th{background:rgba(232,176,74,.12);color:var(--ac);font:.75rem monospace;letter-spacing:.14em;text-transform:uppercase;padding:16px 20px;border-bottom:1px solid var(--ln);white-space:nowrap}
+table.data-table td{padding:14px 20px;border-bottom:1px solid var(--ln);color:#dcd8d0;line-height:1.5}
+table.data-table tr:hover td{background:rgba(255,255,255,.02);color:#fff}
+table.data-table tr:last-child td{border-bottom:none}
+.highlight{color:var(--ac);font-weight:600}
+
+/* Footer & Disclaimers */
+footer{padding:8vh 4vw 4vh;border-top:1px solid var(--ln);background:var(--bg);margin-top:10vh}
+.disclaimer{background:rgba(255,255,255,.02);border:1px solid var(--ln);border-radius:16px;padding:20px 24px;margin-bottom:6vh;font-size:.82rem;line-height:1.6;color:var(--mut)}
+.disclaimer strong{color:var(--fg)}
+.ft-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:.78rem;color:var(--mut)}
+
+.hub-hero { padding: 15vh 4vw 6vh; text-align: center; max-width: 900px; margin: 0 auto; }
+.hub-tag { font: .75rem monospace; letter-spacing: .3em; color: var(--ac); text-transform: uppercase; margin-bottom: 2vh; display: inline-flex; align-items: center; gap: 12px; }
+.hub-tag::before, .hub-tag::after { content: ""; width: 30px; height: 1px; background: var(--ac); }
+.hub-title { font-size: clamp(2.4rem, 6.5vw, 4.8rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; margin-bottom: 2vh; }
+.hub-title em { font-style: normal; color: var(--ac); }
+.hub-desc { font-size: 1.05rem; color: var(--mut); line-height: 1.6; max-width: 65ch; margin: 0 auto 5vh; }
+.search-bar-wrap { position: relative; width: 100%; max-width: 700px; margin: 0 auto 4vh; }
+.search-bar { width: 100%; background: var(--bg2); border: 1px solid var(--ln); color: var(--fg); padding: 16px 24px; border-radius: 99px; font-size: 1rem; outline: none; box-sizing: border-box; }
+.search-bar:focus { border-color: var(--ac); box-shadow: 0 0 20px rgba(232, 176, 74, .2); }
+.cat-filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+.cf-btn { background: var(--bg2); border: 1px solid var(--ln); color: var(--mut); padding: 10px 18px; border-radius: 99px; font: .72rem monospace; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: all .25s ease; }
+.cf-btn.active, .cf-btn:hover { background: rgba(232, 176, 74, .15); border-color: var(--ac); color: var(--ac); }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; max-width: 1300px; margin: 0 auto; padding: 0 4vw; }
+@media(max-width: 480px){ .calc-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#hub-content">Skip to statutes</a>
+
+<nav aria-label="Main">
+ <a class="lg mag" href="../index.html" aria-label="Home"><img src="../assets/img/web-logo.jpg" alt="CA Rohit Prasad logo"></a>
+ <ul class="nav-links">
+  <li><a href="../index.html">Home</a></li>
+  <li><a href="../services.html">GST Services</a></li>
+  <li><a href="../awards.html">Awards &amp; Accolades</a></li>
+  <li><a class="active" href="../knowledge-bank.html">Knowledge Bank</a></li>
+  <li><a href="../connect.html">Connect</a></li>
+ </ul>
+ <button class="hbg" id="hbg" aria-label="Toggle menu" aria-expanded="false">
+  <span></span><span></span><span></span>
+ </button>
+</nav>
+
+<div id="mob-menu" aria-hidden="true">
+ <ul>
+  <li><a href="../index.html"><span>01</span>Home</a></li>
+  <li><a href="../services.html"><span>02</span>GST Services</a></li>
+  <li><a href="../awards.html"><span>03</span>Awards &amp; Accolades</a></li>
+  <li><a class="active" href="../knowledge-bank.html"><span>04</span>Knowledge Bank</a></li>
+  <li><a href="../connect.html"><span>05</span>Connect</a></li>
+ </ul>
+ <div class="mob-meta">
+  <small>Direct Chamber Access</small>
+  <a href="tel:+919830870997" class="ph-num">+91 98308 70997</a>
+  <a href="https://wa.me/919830870997" target="_blank" rel="noopener" class="btn-wa">WhatsApp Consultation</a>
+ </div>
+</div>
+
+<main class="hub-hero" id="hub-content">
+ <div class="crumbs" style="justify-content:center;margin-bottom:3vh">
+  <a href="../index.html">Home</a> &gt; <a href="../knowledge-bank.html">Knowledge Bank</a> &gt; <span>Statutory Acts &amp; Rules</span>
+ </div>
+ 
+ <div class="hub-tag">The Legislative Library of India</div>
+ <h1 class="hub-title">Statutory Acts &amp; <em>Rules</em></h1>
+ <p class="hub-desc">
+  Authoritative legislative repository of 85 primary enactments, procedural rules, and statutory frameworks governing taxation, corporate governance, and commercial transactions in India.
+ </p>
+
+ <div class="search-bar-wrap">
+  <input type="text" id="laws_search" class="search-bar" placeholder="Search by Act name, rule number, or domain (e.g. Income Tax, CGST, Companies Act, FEMA)...">
+ </div>
+
+ <div class="cat-filters">
+  <button class="cf-btn active" data-cat="all">All Legislation (85)</button>
+  <button class="cf-btn" data-cat="Direct">Direct Tax</button>
+  <button class="cf-btn" data-cat="GST">GST Laws &amp; Rules</button>
+  <button class="cf-btn" data-cat="Corporate">Corporate &amp; LLP</button>
+  <button class="cf-btn" data-cat="VAT">State VAT Laws</button>
+  <button class="cf-btn" data-cat="Other">Other Statutes</button>
+ </div>
+</main>
+
+<div class="calc-grid" id="laws_grid">
+  
+<div class="calc-hub-card" data-cat="Direct Tax" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Direct Tax</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Income Declaration Scheme 2016</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Income_Declaration_Scheme_2016 Section / Rule Number Content THE INCOME DECLARATION SCHEME, 2016 Webtel...</p>
+  </div>
+  <a href="view.html?law=income-declaration-scheme-2016" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Direct Tax" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Direct Tax</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Wealth Tax Act</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Wealth_Tax_Act Section / Rule Number Content CHAPTER I CHAPTER II CHAPTER III CHAPTER IV - Assessment CHAPTER IVA - Special Provis...</p>
+  </div>
+  <a href="view.html?law=wealth-tax-act" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Direct Tax" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Direct Tax</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Income Tax Act</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Income_Tax_Act Section / Rule Number Content Chapter I - PRELIMINARY Chapter II BASIS OF CHARGE CHAPTER III INCOMES WHICH DO NOT F...</p>
+  </div>
+  <a href="view.html?law=income-tax-act" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Direct Tax" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Direct Tax</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Income Tax 2025</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Income_tax_2025 Section / Rule Number Content CHAPTER I-PRELIMINARY CHAPTER II-BASIS OF CHARGE CHAPTER III- INCOMES WHICH DO NOT F...</p>
+  </div>
+  <a href="view.html?law=income-tax-2025" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Service Tax(Finance Act, 1994)</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Service_Tax_Act Section / Rule Number Content Chapter V of the Finance Act, 1994 Webtel...</p>
+  </div>
+  <a href="view.html?law=service-tax-finance-act-1994" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Central Sales Tax Act, 1956</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Central_Sales_Tax_Act,_1956 Section / Rule Number Content CHAPTER I Preliminary CHAPTER II Formulation of Principles CHAPTER III I...</p>
+  </div>
+  <a href="view.html?law=central-sales-tax-act-1956" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Customs Act, 1962</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Customs_Act,_1962 Section / Rule Number Content Chapter I Preliminary Chapter II Officers of Customs Chapter III Appointment of Cu...</p>
+  </div>
+  <a href="view.html?law=customs-act-1962" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">The Central Excise Act, 1944</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Central_Excise_Act,_1944 Section / Rule Number Content CHAPTER I PRELIMINARY CHAPTER II LEVY AND COLLECTION OF DUTY Chapter II...</p>
+  </div>
+  <a href="view.html?law=the-central-excise-act-1944" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Entry Tax Act</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Entry_Tax_Act Section / Rule Number Content The Andhra Pradesh Tax on Entry of Goods into Local Areas Act, 2001 The Andhra Pradesh...</p>
+  </div>
+  <a href="view.html?law=entry-tax-act" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Corporate Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Corporate Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Companies Act, 1956</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Companies_Act,_1956 Section / Rule Number Content Part I Preliminary Part I-A Board of Company Law administration Part II Incorpor...</p>
+  </div>
+  <a href="view.html?law=companies-act-1956" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Corporate Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Corporate Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">LLP ACT</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Limited_Liability_Partnership_ACT,_2008 Section / Rule Number Content CHAPTER I PRELIMINARY CHAPTER II NATURE OF LIMITED LIABI...</p>
+  </div>
+  <a href="view.html?law=llp-act" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Corporate Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Corporate Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Companies Act, 2013</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Companies_Act_2013 Section / Rule Number Content Chapter I Preliminary Chapter II Incorporation of Company and Matters Incidental ...</p>
+  </div>
+  <a href="view.html?law=companies-act-2013" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">MVAT Act, 2002</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Maharashtra_Value_Added_Tax_Act_(2002) Section / Rule Number Content CHAPTER I PRELIMINARY CHAPTER II INCIDENCE AND LEVY OF TAX CH...</p>
+  </div>
+  <a href="view.html?law=mvat-act-2002" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Delhi Value Added Tax Act, 2004</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Delhi_Value_Added_Tax_Act,_2004 Section / Rule Number Content CHAPTER I Preliminary CHAPTER II Imposition of Tax CHAPTER III Speci...</p>
+  </div>
+  <a href="view.html?law=delhi-value-added-tax-act-2004" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">West Bengal VAT Act, 2003</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">West_Bengal_Value_Added_Tax_Act,_2003 Section / Rule Number Content CHAPTER I Preliminary CHAPTER II Taxing Authorities, Appellate...</p>
+  </div>
+  <a href="view.html?law=west-bengal-vat-act-2003" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Corporate Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Corporate Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">SEBI Act, 1992</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Securities_and_Exchange_Board_of_India_Act,_1992 Section / Rule Number Content CHAPTER I Preliminary CHAPTER II Establishment ...</p>
+  </div>
+  <a href="view.html?law=sebi-act-1992" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Tamil Nadu VAT ACT, 2006</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Tamilnadu_VAT_ACT_2006 Section / Rule Number Content SECTION-1 Short title and commencement SECTION-2 Definitions SECTION-3 Levy o...</p>
+  </div>
+  <a href="view.html?law=tamil-nadu-vat-act-2006" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Karnataka Value Added Tax Act, 2003</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Karnataka_Value_Added_Tax_Act,_2003 Section / Rule Number Content Chapter 1 Chapter 2 Chapter 3 Chapter 4 Chapter 5 Chapter 6 Chap...</p>
+  </div>
+  <a href="view.html?law=karnataka-value-added-tax-act-2003" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">UP VAT Act, 2008</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Uttar_Pradesh_Value_Added_Tax_Act_2008 Section / Rule Number Content CHAPTER I Preliminary CHAPTER - II Incidence, Levy and Ra...</p>
+  </div>
+  <a href="view.html?law=up-vat-act-2008" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Gujarat Value Added Tax Act, 2003</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Gujarat_Value_Added_Tax_Act_2003 Section / Rule Number Content CHAPTER-I PRELIMINARY CHAPTER-II INCIDENCE AND LEVY OF TAX CHAPTER-...</p>
+  </div>
+  <a href="view.html?law=gujarat-value-added-tax-act-2003" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Haryana Value Added Tax Act</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Haryana_Value_Added_Tax_Act Section / Rule Number Content Chapter-I Preliminary Chapter-II Incidence and levy of tax Chapter-III R...</p>
+  </div>
+  <a href="view.html?law=haryana-value-added-tax-act" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Rajasthan Value Added Tax Act, 2003</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Rajasthan_Value_Added_Tax_Act,_2003 Section / Rule Number Content Chapter 1 Preliminary Chapter 2 Incidence and Levy of Tax Chapte...</p>
+  </div>
+  <a href="view.html?law=rajasthan-value-added-tax-act-2003" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Punjab Value Added Tax Act</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Punjab_Value_Added_Tax_Act Section / Rule Number Content CHAPTER – I PRELIMINARY CHAPTER – II INCIDENCE AND LEVY OF TAX CHAPTER – ...</p>
+  </div>
+  <a href="view.html?law=punjab-value-added-tax-act" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Telangana VAT Act 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Telangana_VAT_Act_2005 Section / Rule Number Content CHAPTER-I PRELIMINARY CHAPTER-II APPELLATE TRIBUNAL AND APPOINTMENT OF OFFICE...</p>
+  </div>
+  <a href="view.html?law=telangana-vat-act-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Andhra Pradesh VAT Act, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Andhra_Pradesh_Value_Added_Tax_Act,_2005 Section / Rule Number Content Chapter I Preliminary Chapter II Appellate Tribunal and App...</p>
+  </div>
+  <a href="view.html?law=andhra-pradesh-vat-act-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">ESI Act, 1948</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Employees_State_Insurance_Act,_1948 Section / Rule Number Content CHAPTER I Preliminary CHAPTER II Corporation, Standing Commi...</p>
+  </div>
+  <a href="view.html?law=esi-act-1948" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Bihar Value Added Tax Act, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Bihar_Value_Added_Tax_Act,_2005 Section / Rule Number Content Chapter 1 Preliminary Chapter 2 Incidence of Tax Chapter 3 Tribunal ...</p>
+  </div>
+  <a href="view.html?law=bihar-value-added-tax-act-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Profession Tax Act</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Profession_Tax_Act Section / Rule Number Content The Maharashtra State Tax on Professions, Trades, Callings and Employments Acts, ...</p>
+  </div>
+  <a href="view.html?law=profession-tax-act" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">The Indian Partnership Act, 1932</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Indian_Partnership_Act_1932 Section / Rule Number Content The Indian Partnership Act, 1932 Webtel...</p>
+  </div>
+  <a href="view.html?law=the-indian-partnership-act-1932" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">PF Act, 1952</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Employees_Provident_Funds_and_Miscellaneous_Provisions_Act,_1952 Section / Rule Number Content Section 1 to 6 Section 7 to 12 ...</p>
+  </div>
+  <a href="view.html?law=pf-act-1952" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Competition Act, 2002</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Competition_Act_2002 Section / Rule Number Content Chapter 1 Preliminary Chapter 2 Prohibition of certain agreements, abuse of dom...</p>
+  </div>
+  <a href="view.html?law=competition-act-2002" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Societies Registration Act, 1860</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Societies_Registration_Act_1860 Section / Rule Number Content Societies Registration Act, 1860 Webtel...</p>
+  </div>
+  <a href="view.html?law=societies-registration-act-1860" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">MRTP Act, 1969</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Monopolies_and_Restrictive_Trade_Practices_Act_1969 Section / Rule Number Content Monopolies and Restrictive Trade Practices Act, ...</p>
+  </div>
+  <a href="view.html?law=mrtp-act-1969" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Reserve Bank of India Act, 1934</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Reserve_Bank_of_India_Act_1934 Section / Rule Number Content Chapter 1 Preliminary Chapter 2 Incorporation, capital, management an...</p>
+  </div>
+  <a href="view.html?law=reserve-bank-of-india-act-1934" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Equalisation Levy Act, 2016</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Equalisation_Levy_Act_2016 Section / Rule Number Content EQUALISATION LEVY ACT, 2016 Webtel...</p>
+  </div>
+  <a href="view.html?law=equalisation-levy-act-2016" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Right To Information Act, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Right_To_Information_Act,_2005 Section / Rule Number Content CHAPTER I Preliminary CHAPTER II Public Authorities CHAPTER III The C...</p>
+  </div>
+  <a href="view.html?law=right-to-information-act-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">FEMA, 1999</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Foreign_Exchange_Management_Act_1999 Section / Rule Number Content Chapter I Preliminary Chapter II Regulation and Management of F...</p>
+  </div>
+  <a href="view.html?law=fema-1999" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Maharashtra RERA</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Maharashtra_Real_Estate_Regulatory_Authority_and_Rules Section / Rule Number Content CHAPTER I PRELIMINARY CHAPTER II REGISTRATION...</p>
+  </div>
+  <a href="view.html?law=maharashtra-rera" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">RERA, 2016</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">THE_REAL_ESTATE_REGULATION_AND_DEVELOPMENT_ACT_2016 Section / Rule Number Content CHAPTER I PRELIMINARY CHAPTER II REGISTRATION OF...</p>
+  </div>
+  <a href="view.html?law=rera-2016" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Benami Property Act 1988</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Prohibition_Of_Benami_Property_Transaction_Act_1988 Section / Rule Number Content Benami transactions (prohibition) act 1988 Webte...</p>
+  </div>
+  <a href="view.html?law=benami-property-act-1988" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="GST Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">GST Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">IGST Act, 2017</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">IGST_Act_2017 Section / Rule Number Content CHAPTER– I PRELIMINARY CHAPTER- II ADMINISTRATION CHAPTER– III LEVY AND COLLECTION OF ...</p>
+  </div>
+  <a href="view.html?law=igst-act-2017" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Insolvency & Bankruptcy Code, 2016</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Insolvency_and_Bankruptcy_Code_2016 Section / Rule Number Content PART I PRELIMINARY PART II INSOLVENCY RESOLUTION AND LIQUIDA...</p>
+  </div>
+  <a href="view.html?law=insolvency-bankruptcy-code-2016" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="GST Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">GST Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">UTGST Act, 2017</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Union_Territory_Goods_and_Services_Tax_Act_2017 Section / Rule Number Content CHAPTER I PRELIMINARY CHAPTER II OFFICERS UNDER THIS...</p>
+  </div>
+  <a href="view.html?law=utgst-act-2017" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="GST Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">GST Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">CGST Act, 2017</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Central_Goods_and_Services_Tax_Act_2017 Section / Rule Number Content CHAPTER - I PRELIMINARY CHAPTER - II ADMINISTRATION CHAPTER ...</p>
+  </div>
+  <a href="view.html?law=cgst-act-2017" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">GST Valuation Rules , 2016</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">GST_Valuation_Rules_2016 Section / Rule Number Content GST Valuation Rules ,2016 Webtel...</p>
+  </div>
+  <a href="view.html?law=gst-valuation-rules-2016" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Direct Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Direct Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Income Tax Rules</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Income_Tax_Rules Section / Rule Number Content Part-I. PRELIMINARY Part-II. DETERMINATION OF INCOME Part-III. ASSESSMENT PROCEDURE...</p>
+  </div>
+  <a href="view.html?law=income-tax-rules" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Direct Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Direct Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Income Declaration Scheme Rules 2016</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Income_Declaration_Scheme_Rules_2016 Section / Rule Number Content INCOME DECLARATION SCHEME RULES, 2016 Webtel...</p>
+  </div>
+  <a href="view.html?law=income-declaration-scheme-rules-2016" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="GST Laws" data-type="Acts" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Acts</span>
+      <span style="font:.65rem monospace;color:var(--mut)">GST Laws</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">GST (Compensation to States) Act</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">GST_Compensation_to_States_Act_2017 Section / Rule Number Content GST(Compensation to states) Act, 2017 Webtel...</p>
+  </div>
+  <a href="view.html?law=gst-compensation-to-states-act" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Direct Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Direct Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Wealth Tax Rules 1957</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Wealth_Tax_Rules_1957 Section / Rule Number Content Wealth Tax Rule 1957 Webtel...</p>
+  </div>
+  <a href="view.html?law=wealth-tax-rules-1957" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">CST (Delhi) Rules, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Central_Sales_Tax_(Delhi)_Rules,_2005 Section / Rule Number Content Central Sales Tax (Delhi) Rules, 2005 Webtel...</p>
+  </div>
+  <a href="view.html?law=cst-delhi-rules-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Service Tax Rules</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Service_Tax_Rules Section / Rule Number Content Service Tax Rules, 1994 Point of Taxation Rules, 2011 Place of Provision of Servic...</p>
+  </div>
+  <a href="view.html?law=service-tax-rules" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">CST (Maharashtra) Rules</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Central_Sales_Tax_(Maharashtra)_Rules Section / Rule Number Content The Central Sales Tax (Registration and Turnover) Rules, 1957 ...</p>
+  </div>
+  <a href="view.html?law=cst-maharashtra-rules" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Customs Valuation Rules</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Customs_Valuation_Rules Section / Rule Number Content Customs Valuation (Determination of Price of imported Goods) Rules, 2007 Cus...</p>
+  </div>
+  <a href="view.html?law=customs-valuation-rules" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Cenvat Credit Rules, 2017</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Cenvat_Credit_Rules_2017 Section / Rule Number Content Cenvat Credit Rules, 2017 Webtel...</p>
+  </div>
+  <a href="view.html?law=cenvat-credit-rules-2017" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Indirect Tax Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Indirect Tax Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Entry Tax Rules</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Entry_Tax_Rules Section / Rule Number Content The Rajasthan Tax on Entry of Goods into Local Areas Rules, 1999 The Rajasthan Tax o...</p>
+  </div>
+  <a href="view.html?law=entry-tax-rules" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Corporate Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Corporate Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Companies Rules, 2014</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Companies_Rules_2014 Section / Rule Number Content Chapter I The Companies (Specification of Definitions Details) Rules, 2014 Chap...</p>
+  </div>
+  <a href="view.html?law=companies-rules-2014" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Corporate Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Corporate Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Cos Unpaid Dividend Rules, 1978</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Companies_Unpaid_Dividend_Rules_1978 Section / Rule Number Content The Companies Unpaid Dividend (Transfer to General Revenue ...</p>
+  </div>
+  <a href="view.html?law=cos-unpaid-dividend-rules-1978" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Corporate Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Corporate Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">LLP Winding up Rules, 2012</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">LLP_Winding_up_Rules_2012 Section / Rule Number Content Part - 1 Part - 2 Modes of Winding up Part - 3 Voluntary Winding Up Part -...</p>
+  </div>
+  <a href="view.html?law=llp-winding-up-rules-2012" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Corporate Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Corporate Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">LLP Rules, 2009</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Limited_Liability_Partnership_Rules,_2009 Section / Rule Number Content Chapter I Preliminary Chapter II Nature of Limited Liabili...</p>
+  </div>
+  <a href="view.html?law=llp-rules-2009" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Maharashtra VAT Rules, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Maharashtra_Value_Added_Tax_Rules,_2005 Section / Rule Number Content Rules 1 to 10 Rules 11 to 20 Rules 21 to 30 Rules 31 to 40 R...</p>
+  </div>
+  <a href="view.html?law=maharashtra-vat-rules-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Delhi VAT Rules, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Delhi_Value_Added_Tax_Rules,_2005 Section / Rule Number Content Chapter I - Preliminary CHAPTER II Incidence and Levy of Tax CHAPT...</p>
+  </div>
+  <a href="view.html?law=delhi-vat-rules-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Tamil nadu VAT Rules, 2007</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Tamilnadu_VAT_Rules_2007 Section / Rule Number Content Tamil Nadu VAT Rules,2007 Webtel...</p>
+  </div>
+  <a href="view.html?law=tamil-nadu-vat-rules-2007" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">West Bengal VAT Rules, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_West_Bengal_Value_Added_Tax_Rules,_2005 Section / Rule Number Content CHAPTER I Prelimilnary CHAPTER II Delegation of Commissi...</p>
+  </div>
+  <a href="view.html?law=west-bengal-vat-rules-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Karnataka VAT Rules, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Karnataka_Value_Added_Tax_Rules,_2005 Section / Rule Number Content Chapter 1 Chapter 2 Chapter 3 Chapter 4 Chapter 5 Chapter 6 Ch...</p>
+  </div>
+  <a href="view.html?law=karnataka-vat-rules-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Gujarat VAT Rules, 2006</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Gujarat_Value_Added_Tax_Rules_2006 Section / Rule Number Content CHAPTER-I CHAPTER-II CHAPTER-III CHAPTER–IV CHAPTER IV-A CHAPTER ...</p>
+  </div>
+  <a href="view.html?law=gujarat-vat-rules-2006" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Uttar Pradesh VAT Rules, 2008</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Uttar_Pradesh_Value_Added_Tax_Rules,_2008 Section / Rule Number Content CHAPTER I Preliminary CHAPTER II Incidence and levy of...</p>
+  </div>
+  <a href="view.html?law=uttar-pradesh-vat-rules-2008" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Rajasthan VAT Rules, 2006</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Rajasthan_Value_Added_Tax_Rules,_2006 Section / Rule Number Content Chapter 1 Preliminary Chapter 2 Assessing authorities, auditor...</p>
+  </div>
+  <a href="view.html?law=rajasthan-vat-rules-2006" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Punjab VAT Rules</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Punjab_Value_Added_Tax_Rules Section / Rule Number Content Chapter I PRELIMINARY CHAPTER II REGISTRATION CHAPTER-III DETERMINATION...</p>
+  </div>
+  <a href="view.html?law=punjab-vat-rules" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Haryana VAT Rules, 2003</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Haryana_Value_Added_Tax_Rules,_2003 Section / Rule Number Content Chapter I Preliminary Chapter II Superintendence and control of ...</p>
+  </div>
+  <a href="view.html?law=haryana-vat-rules-2003" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Andhra Pradesh VAT Rules, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Andhra_Pradesh_Value_Added_Tax_Rules,_2005 Section / Rule Number Content Chapter I Chapter II Registration Chapter III Determinati...</p>
+  </div>
+  <a href="view.html?law=andhra-pradesh-vat-rules-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Telangana VAT Rules 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Telangna_VAT_Rules_2005 Section / Rule Number Content CHAPTER-I CHAPTER-II CHAPTER–III CHAPTER–IV CHAPTER–V CHAPTER–VI CHAPTER–VII...</p>
+  </div>
+  <a href="view.html?law=telangana-vat-rules-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Profession Tax Rules</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Profession_Tax_Rules Section / Rule Number Content The Maharashtra State Tax on Professions, Trades, Callings and Employments Rule...</p>
+  </div>
+  <a href="view.html?law=profession-tax-rules" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">NBFC & Misc NBC (Advt) Rules, 1977</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">NBFC_and_Miscellaneous_Non-Banking_Companies_Advertisement_Rules_1977 Section / Rule Number Content Part - I Preliminary Part - II...</p>
+  </div>
+  <a href="view.html?law=nbfc-misc-nbc-advt-rules-1977" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">NBFC Deposits Directions, 1998</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">NBFC_Acceptance_of_Public_Deposits_Reserve_Bank_Directions_1998 Section / Rule Number Content Chapter-I Preliminary Chapter II Def...</p>
+  </div>
+  <a href="view.html?law=nbfc-deposits-directions-1998" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="VAT Laws Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">VAT Laws Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Bihar Value Added Tax Rules, 2005</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Bihar_Value_Added_Tax_Rules,_2005 Section / Rule Number Content Bihar Value Added Tax Rules, 2005 Webtel...</p>
+  </div>
+  <a href="view.html?law=bihar-value-added-tax-rules-2005" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Delhi Labour Welfare Fund Rules, 1997</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Delhi_Labour_Welfare_Fund_Rules_1997 Section / Rule Number Content Delhi Labour Welfare Fund Rules, 1997 Webtel...</p>
+  </div>
+  <a href="view.html?law=delhi-labour-welfare-fund-rules-1997" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">NBFC Auditor Report Directions, 2008</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Non-Banking_Financial_Companies_Auditors_Report_Reserve_Bank_Directions_2008 Section / Rule Number Content Non-Banking Financial C...</p>
+  </div>
+  <a href="view.html?law=nbfc-auditor-report-directions-2008" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Cost records and audit Rules, 2014</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Cost_records_and_audit_Rules_2014 Section / Rule Number Content Companies Cost Records and Audit Rules, 2014 Webtel...</p>
+  </div>
+  <a href="view.html?law=cost-records-and-audit-rules-2014" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Baggage Rules, 2016</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Baggage_Amendment_Rules_2016 Section / Rule Number Content Chapter Baggage Rules Appendix Annexure Webtel...</p>
+  </div>
+  <a href="view.html?law=baggage-rules-2016" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Equalisation Levy Rules, 2016</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Equalisation_Levy_Rules_2016 Section / Rule Number Content EQUALISATION LEVY RULES, 2016 Webtel...</p>
+  </div>
+  <a href="view.html?law=equalisation-levy-rules-2016" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Insolvency & Bankruptcy Rules</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">The_Insolvency_and_Bankruptcy_of_India_Rules Section / Rule Number Content IBBI (Salary, Allowances and other Terms and Conditions...</p>
+  </div>
+  <a href="view.html?law=insolvency-bankruptcy-rules" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">NCLT And NCLAT Rules</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">NCLT_And_NCLAT_Rules Section / Rule Number Content PART – I Definitions, forms and etc. PART-II Power of the Registrar PART-III In...</p>
+  </div>
+  <a href="view.html?law=nclt-and-nclat-rules" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="Other Statutes" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">Other Statutes</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">Benami Property Rules, 2016</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Prohibition_Of_Benami_Property_Rules_Transaction_Rules_2016 Section / Rule Number Content Rules Webtel...</p>
+  </div>
+  <a href="view.html?law=benami-property-rules-2016" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="GST Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">GST Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">CGST Rules, 2017</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">Central_Goods_and_Services_Tax_rule_2017 Section / Rule Number Content Chapter I Preliminary Chapter II Composition Levy Chapter I...</p>
+  </div>
+  <a href="view.html?law=cgst-rules-2017" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+<div class="calc-hub-card" data-cat="GST Rules" data-type="Rules" style="background:var(--bg2);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font:.68rem monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)">Rules</span>
+      <span style="font:.65rem monospace;color:var(--mut)">GST Rules</span>
+    </div>
+    <h2 style="font-size:1.2rem;font-weight:700;color:var(--fg);margin-bottom:10px;line-height:1.3">IGST Rules 2017</h2>
+    <p style="font-size:.84rem;color:var(--mut);line-height:1.5;margin-bottom:20px">IGST_Rules_2017 Section / Rule Number Content Integrated Goods and Services Tax Rules, 2017 Webtel...</p>
+  </div>
+  <a href="view.html?law=igst-rules-2017" style="display:inline-flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--ln);color:var(--fg);font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase">
+    <span>Read Statute</span><span>&rarr;</span>
+  </a>
+</div>
+
+</div>
+
+<footer>
+ <div class="disclaimer">
+  <strong>Statutory Advisory &amp; Legal Disclaimer:</strong> The legislative texts compiled herein reflect official gazette publications of the Parliament of India and state legislatures. For formal legal opinions, contentious tax representations, or writ petitions, consult CA Rohit Prasad.
+ </div>
+ <div class="ft-row">
+  <div>&copy; 2025 CA Rohit Prasad | All Rights Reserved</div>
+  <div><a href="../connect.html" style="text-decoration:underline">Book Professional Consultation &rarr;</a></div>
+ </div>
+</footer>
+
+<script>
+// Hamburger toggle
+(function(){
+  const hbg = document.getElementById('hbg');
+  const menu = document.getElementById('mob-menu');
+  if(!hbg || !menu) return;
+  function toggle(open){
+    const state = typeof open === 'boolean' ? open : !hbg.classList.contains('open');
+    hbg.classList.toggle('open', state);
+    menu.classList.toggle('active', state);
+    hbg.setAttribute('aria-expanded', state);
+    menu.setAttribute('aria-hidden', !state);
+    document.body.style.overflow = state ? 'hidden' : '';
+  }
+  hbg.addEventListener('click', () => toggle());
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') toggle(false); });
+})();
+
+// Search and filter
+(function(){
+  const searchInput = document.getElementById('laws_search');
+  const filterBtns = document.querySelectorAll('.cf-btn');
+  const cards = document.querySelectorAll('.calc-hub-card');
+  let activeCat = 'all';
+
+  function filter(){
+    const q = searchInput.value.toLowerCase().trim();
+    cards.forEach(card => {
+      const cat = card.getAttribute('data-cat') || '';
+      const text = card.innerText.toLowerCase();
+      const matchCat = (activeCat === 'all' || cat.toLowerCase().includes(activeCat.toLowerCase()));
+      const matchSearch = !q || text.includes(q);
+      card.style.display = (matchCat && matchSearch) ? 'flex' : 'none';
+    });
+  }
+
+  searchInput.addEventListener('input', filter);
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-cat');
+      filter();
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RERA Full Refund & Compensation Calculator | CA Rohit Prasad</title>
+<meta name="description" content="Model total refund claims under Section 18 of RERA 2016 for failed or abandoned real estate projects, including statutory interest and government taxes. — Statutory calculator by CA Rohit Prasad, Chartered Accountant and GST Specialist.">
+<style>
+
+:root{--bg:#0b0b0c;--bg2:#141416;--fg:#f4f1ea;--mut:#8d8a84;--ac:#e8b04a;--ln:rgba(255,255,255,.12);--gr:#27c93f;--rd:#ff5f56}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Inter,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.skip{position:absolute;left:-999px;top:0;background:var(--ac);color:#000;padding:10px;z-index:200}.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+
+/* nav & hamburger */
+nav{position:fixed;top:0;left:0;right:0;z-index:110;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;background:rgba(11,11,12,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln);transition:background .3s,padding .3s}
+nav .lg img{height:34px;filter:invert(1) grayscale(1)}
+nav ul.nav-links{display:flex;gap:2.2vw;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{position:relative}nav ul a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s}nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1);transform-origin:left}
+nav ul a.active{color:var(--ac)}
+.hbg{display:none;background:rgba(20,20,22,.7);border:1px solid var(--ln);backdrop-filter:blur(8px);width:44px;height:44px;border-radius:50%;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;z-index:120}
+.hbg span{display:block;width:20px;height:2px;background:var(--fg);border-radius:2px;transition:transform .3s ease,opacity .3s ease,background .3s ease}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--ac)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--ac)}
+
+/* mobile menu overlay */
+#mob-menu{position:fixed;inset:0;z-index:105;background:rgba(11,11,12,.97);backdrop-filter:blur(24px);opacity:0;pointer-events:none;transition:opacity .35s ease;display:flex;flex-direction:column;justify-content:space-between;padding:12vh 6vw 5vh}
+#mob-menu.active{opacity:1;pointer-events:auto}
+#mob-menu ul{list-style:none;display:flex;flex-direction:column;gap:3vh}
+#mob-menu ul a{font-size:clamp(1.6rem,7vw,2.5rem);font-weight:700;letter-spacing:-.03em;text-transform:uppercase;color:var(--fg);display:flex;align-items:baseline;gap:14px;transition:color .3s,transform .3s}
+#mob-menu ul a span{font:.75rem monospace;color:var(--ac);letter-spacing:.2em}
+#mob-menu ul a.active,#mob-menu ul a:hover{color:var(--ac);transform:translateX(8px)}
+.mob-meta{border-top:1px solid var(--ln);padding-top:3vh;display:flex;flex-direction:column;gap:10px}
+.mob-meta small{font:.7rem monospace;color:var(--mut);letter-spacing:.2em;text-transform:uppercase}
+.mob-meta .ph-num{font-size:1.15rem;font-weight:600;color:var(--fg)}
+.mob-meta .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:99px;background:var(--ac);color:#000;font:.78rem monospace;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-align:center;margin-top:6px}
+
+@media(max-width:900px){
+ nav{padding:16px 5vw}
+ nav ul.nav-links{display:none}
+ .hbg{display:flex}
+ nav .lg{display:block}
+ nav .lg img{height:30px}
+}
+
+/* layout */
+.pad{padding:14vh 4vw 8vh}
+.crumbs{display:flex;gap:10px;align-items:center;font:.72rem monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:2vh}
+.crumbs a{color:var(--ac)}
+.tag{font:.72rem monospace;letter-spacing:.3em;color:var(--ac);text-transform:uppercase;margin-bottom:2vh;display:flex;gap:14px;align-items:center}.tag::after{content:"";width:40px;height:1px;background:var(--ac)}
+.big-title{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:2vh}
+.big-title em{font-style:normal;color:var(--ac)}
+.sub-desc{color:var(--mut);max-width:65ch;line-height:1.6;font-size:1rem;margin-bottom:6vh}
+
+/* calculator grid */
+.calc-wrapper{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;align-items:start}
+@media(max-width:960px){.calc-wrapper{grid-template-columns:1fr}}
+
+.calc-card{background:var(--bg2);border:1px solid var(--ln);border-radius:24px;padding:36px;box-shadow:0 30px 80px rgba(0,0,0,.6);min-width:0}
+.calc-group{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;min-width:0}
+.calc-group label{font:.75rem monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}
+.calc-input-wrap{position:relative;display:flex;align-items:center}
+.calc-prefix{position:absolute;left:16px;color:var(--ac);font-weight:600;font-size:1rem;pointer-events:none}
+.calc-input{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--ln);color:var(--fg);padding:14px 16px 14px 34px;border-radius:12px;font-size:1rem;outline:none;transition:border-color .3s,box-shadow .3s}
+.calc-input.no-pre{padding-left:16px}
+.calc-input:focus{border-color:var(--ac);box-shadow:0 0 16px rgba(232,176,74,.15)}
+.calc-select{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--ln);color:var(--fg);padding:14px 16px;border-radius:12px;font-size:.95rem;outline:none;transition:border-color .3s;text-overflow:ellipsis}
+.calc-select:focus{border-color:var(--ac)}
+
+/* toggle buttons */
+.toggles{display:flex;gap:10px;flex-wrap:wrap}
+.tbtn{flex:1;min-width:120px;background:var(--bg);border:1px solid var(--ln);color:var(--mut);padding:12px 14px;border-radius:10px;cursor:pointer;font:.75rem monospace;letter-spacing:.12em;text-transform:uppercase;transition:all .3s;text-align:center}
+.tbtn.active,.tbtn:hover{background:rgba(232,176,74,.15);border-color:var(--ac);color:var(--ac)}
+
+/* result box */
+.res-card{position:sticky;top:12vh;background:linear-gradient(180deg,#18181c,#101012);border:1px solid rgba(232,176,74,.3);border-radius:24px;padding:36px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+@media(max-width:960px){.res-card{position:static}}
+.res-badge{display:inline-flex;padding:6px 14px;border-radius:99px;background:rgba(232,176,74,.12);border:1px solid rgba(232,176,74,.3);color:var(--ac);font:.7rem monospace;letter-spacing:.15em;text-transform:uppercase;margin-bottom:20px}
+.res-main-label{font:.75rem monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.res-main-val{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;letter-spacing:-.04em;color:var(--ac);margin-bottom:24px;line-height:1}
+.res-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln);font-size:.92rem}
+.res-row span:first-child{color:var(--mut)}
+.res-row span:last-child{font-weight:600;color:var(--fg)}
+.res-actions{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.btn-gold{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ac);color:#000;padding:16px 24px;border-radius:99px;font:.78rem monospace;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;transition:transform .3s,box-shadow .3s;width:100%;box-sizing:border-box}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(232,176,74,.3)}
+.btn-outline{display:flex;align-items:center;justify-content:center;gap:10px;background:none;color:var(--fg);padding:14px 24px;border-radius:99px;font:.75rem monospace;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ln);cursor:pointer;transition:all .3s;width:100%;box-sizing:border-box}
+.btn-outline:hover{border-color:var(--ac);color:var(--ac)}
+
+/* footer */
+footer{padding:8vh 4vw 4vh;border-top:1px solid var(--ln);background:var(--bg);margin-top:10vh}
+.disclaimer{background:rgba(255,255,255,.02);border:1px solid var(--ln);border-radius:16px;padding:20px 24px;margin-bottom:6vh;font-size:.82rem;line-height:1.6;color:var(--mut)}
+.disclaimer strong{color:var(--fg)}
+.ft-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:.78rem;color:var(--mut)}
+
+
+</style>
+</head>
+<body>
+<a class="skip" href="#calc-app">Skip to calculator</a>
+
+<nav aria-label="Main">
+ <a class="lg mag" href="../index.html" aria-label="Home"><img src="../assets/img/web-logo.jpg" alt="CA Rohit Prasad logo"></a>
+ <ul class="nav-links">
+  <li><a href="../index.html">Home</a></li>
+  <li><a href="../services.html">GST Services</a></li>
+  <li><a href="../awards.html">Awards &amp; Accolades</a></li>
+  <li><a class="active" href="../knowledge-bank.html">Knowledge Bank</a></li>
+  <li><a href="../connect.html">Connect</a></li>
+ </ul>
+ <button class="hbg" id="hbg" aria-label="Toggle menu" aria-expanded="false">
+  <span></span><span></span><span></span>
+ </button>
+</nav>
+<div id="mob-menu" aria-hidden="true">
+ <ul>
+  <li><a href="../index.html"><span>01</span>Home</a></li>
+  <li><a href="../services.html"><span>02</span>GST Services</a></li>
+  <li><a href="../awards.html"><span>03</span>Awards &amp; Accolades</a></li>
+  <li><a class="active" href="../knowledge-bank.html"><span>04</span>Knowledge Bank</a></li>
+  <li><a href="../connect.html"><span>05</span>Connect</a></li>
+ </ul>
+ <div class="mob-meta">
+  <small>Direct Chamber Access</small>
+  <a href="tel:+919830870997" class="ph-num">+91 98308 70997</a>
+  <a href="https://wa.me/919830870997" target="_blank" rel="noopener" class="btn-wa">WhatsApp Consultation</a>
+ </div>
+</div>
+
+<main class="pad" id="calc-app">
+ <div class="crumbs">
+  <a href="../index.html">Home</a> &gt; <a href="../knowledge-bank.html">Knowledge Bank</a> &gt; <a href="index.html">Calculators</a> &gt; <span>RERA Full Refund & Compensation Calculator</span>
+ </div>
+ 
+ <p class="tag">RERA Act 2016 · Section 18 Project Exit & Full Refund</p>
+ <h1 class="big-title">RERA Full Refund & Compensation Calculator</h1>
+ <p class="sub-desc">Model total refund claims under Section 18 of RERA 2016 for failed or abandoned real estate projects, including statutory interest and government taxes.</p>
+
+ <div class="calc-wrapper">
+  <!-- Inputs Form -->
+  <div class="calc-card">
+   
+<div class="calc-group">
+  <label>Total Amount Paid to Developer (₹)</label>
+  <div class="calc-input-wrap">
+    <span class="calc-prefix">₹</span>
+    <input type="number" id="rr_amt" class="calc-input" placeholder="0" value="5000000" min="0">
+  </div>
+</div>
+
+<div class="calc-group">
+  <label>Initial Booking / Weighted Payment Date</label>
+  <input type="date" id="rr_pay_date" class="calc-input no-pre" value="2022-01-15">
+</div>
+
+<div class="calc-group">
+  <label>Stamp Duty, Registration &amp; Legal Charges Paid (₹)</label>
+  <div class="calc-input-wrap">
+    <span class="calc-prefix">₹</span>
+    <input type="number" id="rr_stamp" class="calc-input" placeholder="0" value="350000" min="0">
+  </div>
+</div>
+
+<div class="calc-group">
+  <label>Claim / Exit Date</label>
+  <input type="date" id="rr_claim_date" class="calc-input no-pre">
+</div>
+
+<div class="calc-group">
+  <label>Statutory RERA Refund Interest Rate (% p.a.)</label>
+  <div class="calc-input-wrap">
+    <input type="number" id="rr_rate" class="calc-input no-pre" placeholder="10.85" value="10.85" step="0.05">
+  </div>
+</div>
+
+  </div>
+
+  <!-- Results Output -->
+  <div class="res-card">
+   <div class="res-badge">✦ Live Computation</div>
+   <div class="res-main-label" id="res-main-title">Primary Calculation</div>
+   <div class="res-main-val" id="res-main-val">&#8377; 0</div>
+   
+   <div id="res-rows">
+    
+<div class="res-row"><span>Principal Paid to Builder:</span><span id="rr_p">&#8377; 50,00,000</span></div>
+<div class="res-row"><span>Statutory Accrued Interest u/s 18:</span><span id="rr_int" style="color:var(--ac)">&#8377; 15,92,308</span></div>
+<div class="res-row"><span>Stamp Duty &amp; Legal Claim:</span><span id="rr_legal">&#8377; 3,50,000</span></div>
+<div class="res-row"><span>Claim Period Duration:</span><span id="rr_period">1,073 Days (2.94 Years)</span></div>
+
+   </div>
+
+   <div class="res-actions">
+    <a href="../connect.html" class="btn-gold">Consult CA Rohit Prasad on this Calculation &rarr;</a>
+    <button type="button" class="btn-outline" id="btn-copy">Copy Calculation Summary</button>
+    <a href="index.html" class="btn-outline" style="text-align:center">Explore All 17 Calculators &larr;</a>
+   </div>
+  </div>
+ </div>
+</main>
+
+<footer>
+ <div class="disclaimer">
+  <strong>Statutory Advisory &amp; Legal Disclaimer:</strong> This computation tool is provided for preliminary assessment, compliance modeling, and educational reference based on prevailing Indian statutes, GST circulars, and the Companies Act 2013. Mathematical output does not constitute formal legal opinion or certified audit certification. For official representations, dispute filings, or statutory attestations, connect directly with CA Rohit Prasad's chambers.
+ </div>
+ <div class="ft-row">
+  <div>&copy; 2025 CA Rohit Prasad | All Rights Reserved</div>
+  <div><a href="../connect.html" style="text-decoration:underline">Book Professional Consultation &rarr;</a></div>
+ </div>
+</footer>
+
+<script>
+// Format Indian Currency
+function fmtINR(val){
+  if(isNaN(val) || val === null) return '&#8377; 0';
+  const n = Math.round(val);
+  return '&#8377; ' + n.toLocaleString('en-IN');
+}
+
+// Hamburger toggle
+(function(){
+  const hbg = document.getElementById('hbg');
+  const menu = document.getElementById('mob-menu');
+  if(!hbg || !menu) return;
+  function toggle(open){
+    const state = typeof open === 'boolean' ? open : !hbg.classList.contains('open');
+    hbg.classList.toggle('open', state);
+    menu.classList.toggle('active', state);
+    hbg.setAttribute('aria-expanded', state);
+    menu.setAttribute('aria-hidden', !state);
+    document.body.style.overflow = state ? 'hidden' : '';
+  }
+  hbg.addEventListener('click', () => toggle());
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') toggle(false); });
+})();
+
+// Copy summary button
+document.getElementById('btn-copy')?.addEventListener('click', () => {
+  const mainTitle = document.getElementById('res-main-title')?.innerText || '';
+  const mainVal = document.getElementById('res-main-val')?.innerText || '';
+  let summary = `RERA Full Refund & Compensation Calculator Summary\n` + mainTitle + ': ' + mainVal + '\n\nBreakdown:\n';
+  document.querySelectorAll('#res-rows .res-row').forEach(row => {
+    const spans = row.querySelectorAll('span');
+    if(spans.length >= 2) summary += spans[0].innerText + ': ' + spans[1].innerText + '\n';
+  });
+  summary += '\nCalculated via CA Rohit Prasad Knowledge Bank';
+  navigator.clipboard.writeText(summary).then(() => {
+    const b = document.getElementById('btn-copy');
+    const old = b.innerText;
+    b.innerText = 'Copied to Clipboard!';
+    setTimeout(() => b.innerText = old, 2000);
+  }).catch(() => alert('Copied summary: \n' + summary));
+});
+
+
+document.getElementById('res-main-title').innerText = 'Total Refund & Compensation Claim';
+
+const todayRR = new Date().toISOString().split('T')[0];
+document.getElementById('rr_claim_date').value = todayRR;
+
+function calcRR(){
+  const amt = parseFloat(document.getElementById('rr_amt').value) || 0;
+  const payDateStr = document.getElementById('rr_pay_date').value;
+  const stamp = parseFloat(document.getElementById('rr_stamp').value) || 0;
+  const claimDateStr = document.getElementById('rr_claim_date').value;
+  const rate = parseFloat(document.getElementById('rr_rate').value) || 10.85;
+
+  if(!payDateStr || !claimDateStr){
+    document.getElementById('res-main-val').innerHTML = fmtINR(0);
+    return;
+  }
+
+  const pDate = new Date(payDateStr);
+  const cDate = new Date(claimDateStr);
+  const diffDays = Math.max(0, Math.round((cDate - pDate) / (1000 * 60 * 60 * 24)));
+  const years = diffDays / 365.25;
+
+  const interest = amt * (rate / 100) * years;
+  const totalClaim = amt + interest + stamp;
+
+  document.getElementById('res-main-val').innerHTML = fmtINR(totalClaim);
+  document.getElementById('rr_p').innerHTML = fmtINR(amt);
+  document.getElementById('rr_int').innerHTML = fmtINR(interest);
+  document.getElementById('rr_legal').innerHTML = fmtINR(stamp);
+  document.getElementById('rr_period').innerText = diffDays + ' Days (' + years.toFixed(2) + ' Years)';
+}
+
+['rr_amt', 'rr_pay_date', 'rr_stamp', 'rr_claim_date', 'rr_rate'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcRR);
+  document.getElementById(id).addEventListener('change', calcRR);
+});
+calcRR();
+
+</script>
+</body>
+</html>

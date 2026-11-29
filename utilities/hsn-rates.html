@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSN & SAC GST Rate Master Schedule | CA Rohit Prasad Statutory Utilities</title>
+<meta name="description" content="Authoritative Harmonized System of Nomenclature (HSN) and Services Accounting Codes (SAC) directory for GST rate determination and tax invoice compliance. — Official statutory reference compiled by CA Rohit Prasad.">
+<style>
+
+:root{--bg:#0b0b0c;--bg2:#141416;--bg3:#1c1c20;--fg:#f4f1ea;--mut:#8d8a84;--ac:#e8b04a;--ln:rgba(255,255,255,.12);--gr:#27c93f;--rd:#ff5f56}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Inter,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.skip{position:absolute;left:-999px;top:0;background:var(--ac);color:#000;padding:10px;z-index:200}.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+
+/* nav & hamburger */
+nav{position:fixed;top:0;left:0;right:0;z-index:110;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;background:rgba(11,11,12,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--ln);transition:background .3s,padding .3s}
+nav .lg img{height:34px;filter:invert(1) grayscale(1)}
+nav ul.nav-links{display:flex;gap:2.2vw;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+nav a{position:relative}nav ul a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s}nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1);transform-origin:left}
+nav ul a.active{color:var(--ac)}
+.hbg{display:none;background:rgba(20,20,22,.7);border:1px solid var(--ln);backdrop-filter:blur(8px);width:44px;height:44px;border-radius:50%;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;z-index:120}
+.hbg span{display:block;width:20px;height:2px;background:var(--fg);border-radius:2px;transition:transform .3s ease,opacity .3s ease,background .3s ease}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--ac)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--ac)}
+
+/* mobile menu overlay */
+#mob-menu{position:fixed;inset:0;z-index:105;background:rgba(11,11,12,.97);backdrop-filter:blur(24px);opacity:0;pointer-events:none;transition:opacity .35s ease;display:flex;flex-direction:column;justify-content:space-between;padding:12vh 6vw 5vh}
+#mob-menu.active{opacity:1;pointer-events:auto}
+#mob-menu ul{list-style:none;display:flex;flex-direction:column;gap:3vh}
+#mob-menu ul a{font-size:clamp(1.6rem,7vw,2.5rem);font-weight:700;letter-spacing:-.03em;text-transform:uppercase;color:var(--fg);display:flex;align-items:baseline;gap:14px;transition:color .3s,transform .3s}
+#mob-menu ul a span{font:.75rem monospace;color:var(--ac);letter-spacing:.2em}
+#mob-menu ul a.active,#mob-menu ul a:hover{color:var(--ac);transform:translateX(8px)}
+.mob-meta{border-top:1px solid var(--ln);padding-top:3vh;display:flex;flex-direction:column;gap:10px}
+.mob-meta small{font:.7rem monospace;color:var(--mut);letter-spacing:.2em;text-transform:uppercase}
+.mob-meta .ph-num{font-size:1.15rem;font-weight:600;color:var(--fg)}
+.mob-meta .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:99px;background:var(--ac);color:#000;font:.78rem monospace;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-align:center;margin-top:6px}
+
+@media(max-width:900px){
+ nav{padding:16px 5vw}
+ nav ul.nav-links{display:none}
+ .hbg{display:flex}
+ nav .lg img{height:30px}
+}
+
+/* layout */
+.pad{padding:14vh 4vw 8vh;max-width:1400px;margin:0 auto}
+.crumbs{display:flex;gap:10px;align-items:center;font:.72rem monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:2vh;flex-wrap:wrap}
+.crumbs a{color:var(--ac)}
+.tag{font:.72rem monospace;letter-spacing:.3em;color:var(--ac);text-transform:uppercase;margin-bottom:2vh;display:flex;gap:14px;align-items:center}.tag::after{content:"";width:40px;height:1px;background:var(--ac)}
+.big-title{font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:2vh}
+.big-title em{font-style:normal;color:var(--ac)}
+.sub-desc{color:var(--mut);max-width:75ch;line-height:1.6;font-size:1.02rem;margin-bottom:4vh}
+
+/* Utility Card / Controls */
+.util-card{background:var(--bg2);border:1px solid var(--ln);border-radius:24px;padding:36px;box-shadow:0 30px 80px rgba(0,0,0,.6);margin-bottom:6vh}
+@media(max-width:768px){.util-card{padding:20px;border-radius:16px}}
+
+.table-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.search-box{background:var(--bg);border:1px solid var(--ln);color:var(--fg);padding:12px 20px;border-radius:99px;font-size:.9rem;outline:none;width:100%;max-width:380px;transition:border-color .3s}
+.search-box:focus{border-color:var(--ac)}
+.tb-actions{display:flex;gap:12px}
+.btn-sm{background:var(--bg3);border:1px solid var(--ln);color:var(--fg);padding:10px 18px;border-radius:99px;font:.72rem monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.btn-sm:hover{border-color:var(--ac);color:var(--ac)}
+
+/* Styled Tables */
+.table-responsive{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--ln)}
+table.data-table{width:100%;border-collapse:collapse;font-size:.92rem;text-align:left}
+table.data-table th{background:rgba(232,176,74,.12);color:var(--ac);font:.75rem monospace;letter-spacing:.14em;text-transform:uppercase;padding:16px 20px;border-bottom:1px solid var(--ln);white-space:nowrap}
+table.data-table td{padding:14px 20px;border-bottom:1px solid var(--ln);color:#dcd8d0;line-height:1.5}
+table.data-table tr:hover td{background:rgba(255,255,255,.02);color:#fff}
+table.data-table tr:last-child td{border-bottom:none}
+.highlight{color:var(--ac);font-weight:600}
+
+/* Footer & Disclaimers */
+footer{padding:8vh 4vw 4vh;border-top:1px solid var(--ln);background:var(--bg);margin-top:10vh}
+.disclaimer{background:rgba(255,255,255,.02);border:1px solid var(--ln);border-radius:16px;padding:20px 24px;margin-bottom:6vh;font-size:.82rem;line-height:1.6;color:var(--mut)}
+.disclaimer strong{color:var(--fg)}
+.ft-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:.78rem;color:var(--mut)}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main-util">Skip to content</a>
+
+<nav aria-label="Main">
+ <a class="lg mag" href="../index.html" aria-label="Home"><img src="../assets/img/web-logo.jpg" alt="CA Rohit Prasad logo"></a>
+ <ul class="nav-links">
+  <li><a href="../index.html">Home</a></li>
+  <li><a href="../services.html">GST Services</a></li>
+  <li><a href="../awards.html">Awards &amp; Accolades</a></li>
+  <li><a class="active" href="../knowledge-bank.html">Knowledge Bank</a></li>
+  <li><a href="../connect.html">Connect</a></li>
+ </ul>
+ <button class="hbg" id="hbg" aria-label="Toggle menu" aria-expanded="false">
+  <span></span><span></span><span></span>
+ </button>
+</nav>
+
+<div id="mob-menu" aria-hidden="true">
+ <ul>
+  <li><a href="../index.html"><span>01</span>Home</a></li>
+  <li><a href="../services.html"><span>02</span>GST Services</a></li>
+  <li><a href="../awards.html"><span>03</span>Awards &amp; Accolades</a></li>
+  <li><a class="active" href="../knowledge-bank.html"><span>04</span>Knowledge Bank</a></li>
+  <li><a href="../connect.html"><span>05</span>Connect</a></li>
+ </ul>
+ <div class="mob-meta">
+  <small>Direct Chamber Access</small>
+  <a href="tel:+919830870997" class="ph-num">+91 98308 70997</a>
+  <a href="https://wa.me/919830870997" target="_blank" rel="noopener" class="btn-wa">WhatsApp Consultation</a>
+ </div>
+</div>
+
+<main class="pad" id="main-util">
+ <div class="crumbs">
+  <a href="../index.html">Home</a> &gt; <a href="../knowledge-bank.html">Knowledge Bank</a> &gt; <a href="index.html">Statutory Utilities</a> &gt; <span>HSN & SAC GST Rate Master Schedule</span>
+ </div>
+ 
+ <p class="tag">Central Goods and Services Tax Act 2017 · Tariff Classification</p>
+ <h1 class="big-title">HSN & SAC GST Rate Master Schedule</h1>
+ <p class="sub-desc">Authoritative Harmonized System of Nomenclature (HSN) and Services Accounting Codes (SAC) directory for GST rate determination and tax invoice compliance.</p>
+
+ <div class="util-card">
+  
+<div class="table-toolbar">
+  <input type="text" id="hsn_search" class="search-box" placeholder="Search HSN code, product, or service (e.g. 9982, 8471, Software, Audit)...">
+  <div class="tb-actions"><button type="button" class="btn-sm" onclick="window.print()">Print / PDF</button></div>
+</div>
+<div class="table-responsive">
+  <table class="data-table" id="hsn_table">
+    <thead>
+      <tr>
+        <th>HSN / SAC Code</th>
+        <th>Category / Product Description</th>
+        <th>CGST Rate</th>
+        <th>SGST Rate</th>
+        <th>Total GST Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="highlight">SAC 9982</td><td>Legal, Accounting, Auditing &amp; Bookkeeping Services</td><td>9%</td><td>9%</td><td class="highlight">18%</td></tr>
+      <tr><td class="highlight">SAC 9983</td><td>Other Professional, Technical &amp; Financial Consulting Services</td><td>9%</td><td>9%</td><td class="highlight">18%</td></tr>
+      <tr><td class="highlight">SAC 9984</td><td>Telecommunications, Broadcasting &amp; Information Supply Services</td><td>9%</td><td>9%</td><td class="highlight">18%</td></tr>
+      <tr><td class="highlight">SAC 9972</td><td>Real Estate Services (Commercial Leasing / Brokerage)</td><td>9%</td><td>9%</td><td class="highlight">18%</td></tr>
+      <tr><td class="highlight">SAC 9954</td><td>Construction Services (Affordable Housing 1% / Other Residential 5% / Commercial 18%)</td><td>Var.</td><td>Var.</td><td class="highlight">1% - 18%</td></tr>
+      <tr><td class="highlight">HSN 8471</td><td>Automatic Data Processing Machines (Laptops, Desktops, Servers)</td><td>9%</td><td>9%</td><td class="highlight">18%</td></tr>
+      <tr><td class="highlight">HSN 8517</td><td>Telephones &amp; Smart Phones</td><td>9%</td><td>9%</td><td class="highlight">18%</td></tr>
+      <tr><td class="highlight">HSN 8703</td><td>Motor Cars &amp; Vehicles (Passenger Automobiles)</td><td>14%</td><td>14%</td><td class="highlight">28% (+ Cess)</td></tr>
+      <tr><td class="highlight">HSN 3004</td><td>Medicaments &amp; Essential Pharmaceutical Formulations</td><td>6%</td><td>6%</td><td class="highlight">12%</td></tr>
+      <tr><td class="highlight">HSN 1006</td><td>Rice &amp; Cereals (Pre-packaged and labelled)</td><td>2.5%</td><td>2.5%</td><td class="highlight">5%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+ </div>
+
+ <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:4vh">
+  <a href="../connect.html" style="display:inline-flex;align-items:center;gap:10px;background:var(--ac);color:#000;padding:16px 28px;border-radius:99px;font:.78rem monospace;font-weight:700;letter-spacing:.15em;text-transform:uppercase">Consult Chambers on this Matter &rarr;</a>
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--ln);color:var(--fg);padding:16px 28px;border-radius:99px;font:.75rem monospace;letter-spacing:.12em;text-transform:uppercase">Explore All Statutory Utilities &larr;</a>
+ </div>
+</main>
+
+<footer>
+ <div class="disclaimer">
+  <strong>Statutory Advisory &amp; Legal Disclaimer:</strong> This statutory table and data compilation is maintained by CA Rohit Prasad for reference and professional assessment based on the latest notifications of the Ministry of Finance, CBDT, CBIC, and the Ministry of Corporate Affairs. For certified filings, dispute representations, or statutory audits, contact the chambers directly.
+ </div>
+ <div class="ft-row">
+  <div>&copy; 2025 CA Rohit Prasad | All Rights Reserved</div>
+  <div><a href="../connect.html" style="text-decoration:underline">Book Professional Consultation &rarr;</a></div>
+ </div>
+</footer>
+
+<script>
+// Hamburger toggle
+(function(){
+  const hbg = document.getElementById('hbg');
+  const menu = document.getElementById('mob-menu');
+  if(!hbg || !menu) return;
+  function toggle(open){
+    const state = typeof open === 'boolean' ? open : !hbg.classList.contains('open');
+    hbg.classList.toggle('open', state);
+    menu.classList.toggle('active', state);
+    hbg.setAttribute('aria-expanded', state);
+    menu.setAttribute('aria-hidden', !state);
+    document.body.style.overflow = state ? 'hidden' : '';
+  }
+  hbg.addEventListener('click', () => toggle());
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') toggle(false); });
+})();
+
+
+document.getElementById('hsn_search').addEventListener('input', function(e){
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('#hsn_table tbody tr').forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+});
+
+</script>
+</body>
+</html>
