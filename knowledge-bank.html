@@ -23,12 +23,37 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 #cr.h{width:84px;height:84px;background:rgba(232,176,74,.15);border-color:var(--ac)}
 @media(hover:none){#cd,#cr{display:none}}
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;mix-blend-mode:difference}
+/* nav & hamburger */
+nav{position:fixed;top:0;left:0;right:0;z-index:110;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;transition:background .3s,padding .3s}
 nav .lg img{height:34px;filter:invert(1) grayscale(1)}
-nav ul{display:flex;gap:2.2vw;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+nav ul.nav-links{display:flex;gap:2.2vw;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
 nav a{position:relative}nav ul a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .4s}nav ul a:hover::after,nav ul a.active::after{transform:scaleX(1);transform-origin:left}
 nav ul a.active{color:var(--ac)}
-@media(max-width:760px){nav ul{flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:.64rem}nav .lg{display:none}nav{justify-content:center;padding:16px 4vw}}
+.hbg{display:none;background:rgba(20,20,22,.7);border:1px solid var(--ln);backdrop-filter:blur(8px);width:44px;height:44px;border-radius:50%;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;z-index:120}
+.hbg span{display:block;width:20px;height:2px;background:var(--fg);border-radius:2px;transition:transform .3s ease,opacity .3s ease,background .3s ease}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--ac)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--ac)}
+
+/* mobile menu overlay */
+#mob-menu{position:fixed;inset:0;z-index:105;background:rgba(11,11,12,.97);backdrop-filter:blur(24px);opacity:0;pointer-events:none;transition:opacity .35s ease;display:flex;flex-direction:column;justify-content:space-between;padding:12vh 6vw 5vh}
+#mob-menu.active{opacity:1;pointer-events:auto}
+#mob-menu ul{list-style:none;display:flex;flex-direction:column;gap:3vh}
+#mob-menu ul a{font-size:clamp(1.6rem,7vw,2.5rem);font-weight:700;letter-spacing:-.03em;text-transform:uppercase;color:var(--fg);display:flex;align-items:baseline;gap:14px;transition:color .3s,transform .3s}
+#mob-menu ul a span{font:.75rem monospace;color:var(--ac);letter-spacing:.2em}
+#mob-menu ul a.active,#mob-menu ul a:hover{color:var(--ac);transform:translateX(8px)}
+.mob-meta{border-top:1px solid var(--ln);padding-top:3vh;display:flex;flex-direction:column;gap:10px}
+.mob-meta small{font:.7rem monospace;color:var(--mut);letter-spacing:.2em;text-transform:uppercase}
+.mob-meta .ph-num{font-size:1.15rem;font-weight:600;color:var(--fg)}
+.mob-meta .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:99px;background:var(--ac);color:#000;font:.78rem monospace;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-align:center;margin-top:6px}
+
+@media(max-width:900px){
+ nav{padding:16px 5vw;background:rgba(11,11,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+ nav ul.nav-links{display:none}
+ .hbg{display:flex}
+ nav .lg{display:block}
+ nav .lg img{height:30px}
+}
 /* hero */
 .pghero{position:relative;padding:20vh 4vw 8vh;overflow:hidden;border-bottom:1px solid var(--ln)}
 .pghero .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(232,176,74,.12),transparent 65%)}
@@ -112,14 +137,31 @@ footer{padding:8vh 4vw 4vh;border-top:1px solid var(--ln);background:var(--bg)}
 
 <nav aria-label="Main">
 <a class="lg mag" href="index.html" aria-label="Home"><img src="https://carohitprasad.com/Image/web-logo.jpg" alt="CA Rohit Prasad logo"></a>
-<ul>
+<ul class="nav-links">
 <li><a href="index.html">Home</a></li>
 <li><a href="services.html">GST Services</a></li>
 <li><a href="awards.html">Awards &amp; Accolades</a></li>
-<li><a href="knowledge-bank.html" class="active">Knowledge Bank</a></li>
+<li><a class="active" href="knowledge-bank.html">Knowledge Bank</a></li>
 <li><a href="connect.html">Connect</a></li>
 </ul>
+<button class="hbg" id="hbg" aria-label="Toggle menu" aria-expanded="false">
+ <span></span><span></span><span></span>
+</button>
 </nav>
+<div id="mob-menu" aria-hidden="true">
+ <ul>
+  <li><a href="index.html"><span>01</span>Home</a></li>
+  <li><a href="services.html"><span>02</span>GST Services</a></li>
+  <li><a href="awards.html"><span>03</span>Awards &amp; Accolades</a></li>
+  <li><a class="active" href="knowledge-bank.html"><span>04</span>Knowledge Bank</a></li>
+  <li><a href="connect.html"><span>05</span>Connect</a></li>
+ </ul>
+ <div class="mob-meta">
+  <small>Direct Chamber Access</small>
+  <a href="tel:+919830870997" class="ph-num">+91 98308 70997</a>
+  <a href="https://wa.me/919830870997" target="_blank" rel="noopener" class="btn-wa">WhatsApp Consultation</a>
+ </div>
+</div>
 
 <header class="pghero">
 <div class="bg"></div>
@@ -528,6 +570,27 @@ if(!RM) {
 const tp = document.getElementById('top');
 addEventListener('scroll', () => tp.classList.toggle('on', scrollY > innerHeight), {passive:true});
 tp.onclick = () => scrollTo({top:0, behavior:RM?'auto':'smooth'});
+
+// Hamburger Menu handler
+(function(){
+  const hbg = document.getElementById('hbg');
+  const menu = document.getElementById('mob-menu');
+  if(!hbg || !menu) return;
+  
+  function toggle(open){
+    const state = typeof open === 'boolean' ? open : !hbg.classList.contains('open');
+    hbg.classList.toggle('open', state);
+    menu.classList.toggle('active', state);
+    hbg.setAttribute('aria-expanded', state);
+    menu.setAttribute('aria-hidden', !state);
+    document.body.style.overflow = state ? 'hidden' : '';
+  }
+  
+  hbg.addEventListener('click', () => toggle());
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') toggle(false); });
+})();
+
 </script>
 </body>
 </html>
