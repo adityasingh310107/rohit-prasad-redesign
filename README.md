@@ -2,7 +2,8 @@
 
 A website redesign for **CA Rohit Prasad**, practicing Chartered Accountant, Certified Forensic Auditor (ICAI), DISA (ICAI), and leading specialist in GST Compliance & Litigation across India.
 
-🌐 **Live Website**: [https://adityasingh310107.github.io/rohit-prasad-redesign/](https://adityasingh310107.github.io/rohit-prasad-redesign/)
+🌐 **Live Website (Vercel)**: [https://rohit-prasad-redesign.vercel.app/](https://rohit-prasad-redesign.vercel.app/)  
+🌐 **GitHub Pages Mirror**: [https://adityasingh310107.github.io/rohit-prasad-redesign/](https://adityasingh310107.github.io/rohit-prasad-redesign/)
 
 ---
 
